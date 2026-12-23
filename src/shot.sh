@@ -1,0 +1,2 @@
+# usage: shot.sh name hash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --user-data-dir=/tmp/orsha_ch_$1 --no-first-run --window-size=${W:-1400,900} --hide-scrollbars --enable-unsafe-swiftshader --virtual-time-budget=6000 --timeout=25000 --enable-logging=stderr --screenshot=/tmp/orsha.QF07/s_$1.png "file://$HOME/Downloads/orsha-3d/orsha-1778.html#shot=1&$2" 2>&1 | grep -E 'CONSOLE|written' | cut -c1-300

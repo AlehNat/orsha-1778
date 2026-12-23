@@ -1,0 +1,11 @@
+# только страница, исходники и README; всё остальное (сканы, старые версии, GLB) не публикуется
+/*
+!/.gitignore
+!/.nojekyll
+!/README.md
+!/index.html
+!/preview.jpg
+!/package.json
+!/package-lock.json
+!/src/
+__pycache__/

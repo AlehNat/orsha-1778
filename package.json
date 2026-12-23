@@ -1,0 +1,10 @@
+{
+  "name": "orsha-1778",
+  "version": "1.0.0",
+  "description": "3D model of Orsha in the 1770s",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.170.0"
+  },
+  "private": true
+}
