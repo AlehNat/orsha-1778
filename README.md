@@ -25,7 +25,7 @@
 
 - **Код** (программы в `src/` и код страницы): [MIT](LICENSE).
 - **Модель** (3D-модель города, в том числе GLB со страницы, `src/data.json`, текстуры земли, тексты и картинка): [CC BY 4.0](LICENSE-CC-BY-4.0.txt). Можно использовать и менять, в том числе в коммерческих целях, с указанием автора. Например: «Орша, 1770-е: 3D-модель города, AlehNat, https://alehnat.github.io/orsha-1778/, CC BY 4.0».
-- **Чужие материалы** остаются на своих условиях: фотографии `img/jesuits-today.jpg` — Denis Blisch, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ru), и `img/bernardines-today.jpg` — Gandvik, `img/castle-trakai.jpg` — Wojsyl, `img/castle-today.jpg` — Futureal, все три [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.ru), остальные картинки в `img/` — старые снимки, чертежи и планы в общественном достоянии; план 1778 г. (`src/plan.jpg`) — общественное достояние; высоты Copernicus, данные OpenStreetMap и three.js — по лицензиям, указанным в «Источниках». При использовании модели сохраняйте и эти указания.
+- **Чужие материалы** остаются на своих условиях: фотографии `img/jesuits-today.jpg` — Denis Blisch, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ru), и `img/bernardines-today.jpg` и `img/trinitarians-today.jpg` — Gandvik, `img/castle-trakai.jpg` — Wojsyl, `img/castle-today.jpg` — Futureal, все четыре [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.ru), остальные картинки в `img/` — старые снимки, чертежи и планы в общественном достоянии; план 1778 г. (`src/plan.jpg`) — общественное достояние; высоты Copernicus, данные OpenStreetMap и three.js — по лицензиям, указанным в «Источниках». При использовании модели сохраняйте и эти указания.
 
 ## Сборка
 
