@@ -155,7 +155,11 @@ export function build(D,groundTex,rubble){
   }else if(b.style==='fhouse'){ // surviving house: u+ = north gable, v+ = side to the church, lean-to at the north-west
    const s=soup(rf),o=.45,q=W*.95,a=f(-L-o,H-.25,-W-o),b2=f(L-.4,H-.25,-W-o),c=f(L-.4,H-.25,W+o),d=f(-L-o,H-.25,W+o),e=f(-L+q,R,0),g=f(L-.4,R,0);boxAt(w,f,-L,L,-W,W,base,H);boxAt('trim',f,-L-.2,L+.2,-W-.22,W+.22,H-.6,H-.05);
    s.quad(a,e,g,b2);s.quad(c,g,e,d);s.tri(d,e,a);slab(w,f,L-.5,L,[[-W,H],[-W,H+.9],[-W+1.2,H+.9],[0,R+.45],[W-1.2,H+.9],[W,H+.9],[W,H]]);for(const k of[-1,1])pin(w,f,L-.5,k*(W-.45),.5,H+.5,H+1.7);
-   for(const v of[-1.1,1.1])arch(f,'u',L,v,1,H+1.4,.7,1.2);boxAt('trim',f,L,L+.12,-.16,.16,H+2.9,H+5.6);boxAt('trim',f,L,L+.12,-.9,.9,H+4.4,H+4.7);
+   for(const v of[-1.1,1.1])arch(f,'u',L,v,1,H+1.4,.7,1.2);{const g=H+.9,em=(a,p)=>slab('trim',f,L-.05,L+a,p.map(([v,h])=>[v,g+h])); // Franciscan emblem on the gable, from the 1913 photograph: cross and two crossed arms
+    em(.1,[[-.75,0],[-.75,.5],[-.55,1.3],[.55,1.3],[.75,.5],[.75,0]]);em(.2,[[-.19,1.2],[-.19,5.2],[0,5.45],[.19,5.2],[.19,1.2]]);
+    for(const k of[-1,1])em(.2,[[0,4.08],[0,4.42],[k*.8,4.65],[k*.8,3.85]]); // the slab is a fan: convex pieces only
+    for(const[k,a]of[[1,.28],[-1,.36]])for(const p of[[[-1.5,1.55],[-1.35,2.2],[-.1,2.95],[.3,2.5],[-.95,1.4]],[[-.1,2.85],[.62,3.55],[.88,3.3],[.2,2.5]],[[.55,3.45],[.6,3.95],[1.05,3.95],[1.12,3.5],[.85,3.25]]])em(a,p.map(([v,h])=>[k*v,h]))}
+   
    for(let i=0;i<9;i++){const u=-L+2.6+i*(2*L-5.2)/8;arch(f,'v',u,W,1,y+4.9,1,1.75);winV(f,u,W,1,y+1.1,.9,1.5);if(u<L-14&&i!==4){arch(f,'v',u,-W,-1,y+4.9,1,1.75)}}winV(f,0,-W,-1,y+.6,1.3,2.3);
    winU(f,L,-3.2,1,y+4.7,1.1,1.8);winU(f,L,-3.6,1,y+.1,1.3,2.3);winU(f,L,2.8,1,y+1.1,.9,1.3);for(const v of[-3,3])arch(f,'u',-L,v,-1,y+4.9,1,1.75);
    const v0=-W,v1=-W-5.8,u0=L-12.7;boxAt(w,f,u0,L,v1,v0,base,y+4.4);boxAt('trim',f,u0-.1,L+.15,v1-.18,v0,y+4,y+4.4);const A=f(u0-.3,y+4.3,v1-.4),B2=f(L+.3,y+4.3,v1-.4),C=f(L+.3,H-.75,v0),E2=f(u0-.3,H-.75,v0);s.quad(A,E2,C,B2);
