@@ -4,7 +4,7 @@ const V=(x,y,z)=>[x,y,z];
 class Soup{constructor(){this.p=[]}
  tri(a,b,c){this.p.push(...a,...b,...c)} quad(a,b,c,d){this.tri(a,b,c);this.tri(a,c,d)}
  geo(){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(this.p,3));g.computeVertexNormals();return g}}
-export function build(D,groundTex){
+export function build(D,groundTex,rubble){
  let inf=false;const S={},soup=k=>S[inf&&/^(glass|brick|wood|iron)$/.test(k)?k+='_i':k]??=new Soup();const root=new THREE.Group();root.name='Orsha_1778';
  // local frame -> world: u along axis, v across
  const fr=(x,z,a)=>{const c=Math.cos(a),s=Math.sin(a);return(u,y,v)=>V(x+u*c-v*s,y,z+u*s+v*c)};
@@ -330,7 +330,8 @@ export function build(D,groundTex){
  const M={stone:['#ddd3bd',.95],white:['#efeadd',.95],trim:['#f3ecdb',.9],wood:['#8d7354',1],log:['#8a6f50',1],log2:['#6f5338',1],tile:['#a5573d',.9],shingle:['#7c7263',1],thatch:['#a08c5d',1],green:['#5f8069',.7],copper:['#6d9483',.65],slate:['#5b7590',.7],glass:['#2c2f33',.4],iron:['#35312c',.6],brick:['#9a5743',1],fence:['#80705a',1],boulder:['#958d80',1],earth:['#8e7c5d',1],plank:['#a38a64',1],beam:['#5a4631',1],soil:['#5b4632',1],leaf:['#5f7d3c',1],leaf2:['#7f9a4a',1],bloom:['#b48ab0',1],cobble:['#a79f90',1],brass:['#7a6234',.45]};
  for(const k of['glass','brick','wood','iron'])M[k+'_i']=M[k];
  const nm={glass_i:'glass_inferred',brick_i:'brick_inferred',wood_i:'wood_inferred',iron_i:'iron_inferred',log:'houses_inferred',log2:'houses_on_plan',thatch:'roofs_inferred',shingle:'roofs_shingle'};
- const mk=(k,g)=>{const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:M[k][0],roughness:M[k][1],metalness:0,side:THREE.DoubleSide,name:k}));m.castShadow=m.receiveShadow=true;return m};
+ const mk=(k,g)=>{const tx=M[k][2];if(tx){const p=g.attributes.position,n=g.attributes.normal,uv=new Float32Array(p.count*2);for(let i=0;i<p.count;i++){const X=n.getX(i),Z=n.getZ(i),l=Math.hypot(X,Z);uv[2*i]=(l>.3?(p.getZ(i)*X-p.getX(i)*Z)/l:p.getX(i))/3.2;uv[2*i+1]=(l>.3?p.getY(i):p.getZ(i))/3.2}g.setAttribute('uv',new THREE.BufferAttribute(uv,2))}
+  const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:M[k][0],map:tx||null,roughness:M[k][1],metalness:0,side:THREE.DoubleSide,name:k}));m.castShadow=m.receiveShadow=true;return m};
  const city=new THREE.Group();city.name='City_1778';for(const k in S){const m=mk(k,S[k].geo());m.name=nm[k]||k;city.add(m)}root.add(city);
  // castle 1560 as separate hypothetical layer
  // upper Orshitsa: houses assumed for 1778 and, instead of them, what the plan of 1783 draws there
@@ -415,19 +416,21 @@ export function build(D,groundTex){
  for(let k=0;k<N;k++){const u=-e+k*st,y=Y(u+st/2);boxAt('plank',f,u,u+st+.02,-3,3,y-.35,y+.1);for(const s of[-1,1])boxAt('plank',f,u,u+st+.02,s*2.9-.1,s*2.9+.1,y+1.1,y+1.3);if(k%2)for(const v of[-2.4,2.4])boxAt('plank',f,u-.2,u+.2,v-.2,v+.2,-3,y+1.2)}}
 const isl=new THREE.Group();isl.name='Castle_island_1778';for(const k in S){const m=mk(k,S[k].geo());m.name='island_'+k;isl.add(m)}root.add(isl);
  for(const k in S)delete S[k];
- {const C=D.castle,cs0=soup('gal'),rod=(m,a,b,r)=>{const s=soup(m),d=[0,1,2].map(i=>b[i]-a[i]),n=Math.hypot(...d),h=Math.hypot(d[0],d[2]),e=h>.01?[-d[2]/h,0,d[0]/h]:[1,0,0],g=[(d[1]*e[2]-d[2]*e[1])/n,(d[2]*e[0]-d[0]*e[2])/n,(d[0]*e[1]-d[1]*e[0])/n],P=(p,i,j)=>p.map((v,k)=>v+r*(i*e[k]+j*g[k])),c=[[-1,-1],[1,-1],[1,1],[-1,1]];
+ {const C=D.castle,BR=[.9,2.1,3.3,4.5,5.7],cs0=soup('gal'),rod=(m,a,b,r)=>{const s=soup(m),d=[0,1,2].map(i=>b[i]-a[i]),n=Math.hypot(...d),h=Math.hypot(d[0],d[2]),e=h>.01?[-d[2]/h,0,d[0]/h]:[1,0,0],g=[(d[1]*e[2]-d[2]*e[1])/n,(d[2]*e[0]-d[0]*e[2])/n,(d[0]*e[1]-d[1]*e[0])/n],P=(p,i,j)=>p.map((v,k)=>v+r*(i*e[k]+j*g[k])),c=[[-1,-1],[1,-1],[1,1],[-1,1]];
    for(let i=0;i<4;i++){const[p,q]=[c[i],c[(i+1)%4]];s.quad(P(a,...p),P(b,...p),P(b,...q),P(a,...q))}},pt=v=>v.toArray?v.toArray():[...v];
   // stone wall with timber breastwork («обланки») roofed with shakes
   for(const[x,z,X,Z,h0,h1,t0,t1]of C.prof){const L=Math.hypot(X-x,Z-z),f0=fr(x,z,Math.atan2(Z-z,X-x)),f=(u,y,v)=>f0(v*t0+u/L*(L-v*(t0+t1)),y+h0+(h1-h0)*u/L,v),A=r=>-.03,B=r=>L+.03; // ends mitred at the corners
-   boxAt('stone2',f,A(1.05),B(1.05),-1.05,1.05,-6,6.5);for(const k of[1.6,3.3,5])boxAt('course',f,A(1.08),B(1.08),-1.08,1.08,k,k+.2);
+   boxAt('stone2',f,A(1.05),B(1.05),-1.05,1.05,-6,6.5);for(const k of BR)boxAt('course',f,A(1.09),B(1.09),-1.09,1.09,k,k+.17);
    const a=A(1.8),b=B(1.8);boxAt('gal',f,a,b,-1.8,1.8,6.5,6.8);boxAt('gal',f,a,b,-1.8,-1.6,6.8,8.6);boxAt('gal',f,A(-1.5),B(-1.5),1.5,1.7,6.8,7.8);boxAt('beam',f,L/2-.12,L/2+.12,1.5,1.74,6.8,8.6);gable('shake','gal',f,a,b,-1.8,1.8,8.6,10.4,.02);winV(f,L/2,-1.8,-1,7.6,.5,.45)}
   // 101 timber compartments («городни») along the inside of the wall
   for(const[x,z,a,w,y]of C.cells){const f=fr(x,z,a),h=w/2;boxAt('gal',f,-h,h,-1.5,1.4,y-1.5,y+3.3);for(const u of[-h,h])boxAt('beam',f,u-.13,u+.13,1.4,1.62,y-1.5,y+3.4);winV(f,0,1.4,1,y+.1,.95,1.75);
    const s=soup('shake'),p=[f(-h,y+5.3,-1.6),f(h,y+5.3,-1.6),f(h,y+3.1,1.9),f(-h,y+3.1,1.9)];s.quad(p[0],p[3],p[2],p[1]);for(const u of[-h,h])soup('gal').tri(f(u,y+3.3,-1.5),f(u,y+5.2,-1.5),f(u,y+3.3,1.4))}
-  // towers 2..5: timber, stone-clad to half their height
-  C.towers.forEach(([x,z,y],i)=>{if(!i)return;const f=fr(x,z,0),r=5.2,h=7.4;lathe('stone2',f,0,0,[[r,y-6],[r,y+h],[r-.5,y+h]],8);for(const k of[1.6,3.3,5])lathe('course',f,0,0,[[r+.04,y+k],[r+.04,y+k+.22]],8);
-   lathe('gal',f,0,0,[[r-.5,y+h],[r-.5,y+11.4],[r+.5,y+11.6],[r+.5,y+14.8],[0,y+14.8]],8);for(let k=0;k<5;k++)lathe('beam',f,0,0,[[r-.46,y+h+.6+k*.75],[r-.46,y+h+.7+k*.75]],8);lathe('shake',f,0,0,[[r+1.5,y+14.4],[0,y+21]],8);
-   const ap=Math.cos(Math.PI/8);for(let k=0;k<8;k++){const g=fr(x,z,k*Math.PI/4);winU(g,(r+.5)*ap,0,1,y+12.8,.8,.6);if(k%2)winU(g,(r-.5)*ap,0,1,y+9,.6,.5)}});
+  // towers 2..5: timber, stone-clad to half their height; square like those of Trakai, Navahrudak and Vitebsk (plan and sizes assumed)
+  C.towers.forEach(([x,z,y],i)=>{if(!i)return;let bx=0,bz=0;for(const[a,b,A,B]of C.prof)for(const[p,q,P,Q]of[[a,b,A,B],[A,B,a,b]])if(Math.hypot(p-x,q-z)<1.5){const l=Math.hypot(P-p,Q-q);bx+=(P-p)/l;bz+=(Q-q)/l}
+   const f=fr(x,z,Math.atan2(bz,bx)),r=4.7,h=7.4,o=r+.75,t=r-.3;boxAt('stone2',f,-r,r,-r,r,y-6,y+h);for(const k of BR)boxAt('course',f,-r-.04,r+.04,-r-.04,r+.04,y+k,y+k+.17);
+   boxAt('gal',f,-t,t,-t,t,y+h,y+11.6);for(let k=0;k<5;k++)boxAt('beam',f,-t-.05,t+.05,-t-.05,t+.05,y+h+.5+k*.75,y+h+.6+k*.75);
+   boxAt('gal',f,-o,o,-o,o,y+11.6,y+14.8);for(const u of[-t,0,t])for(const s of[-1,1]){boxAt('beam',f,u-.14,u+.14,Math.min(s*t,s*o),Math.max(s*t,s*o),y+11.3,y+11.6);boxAt('beam',f,Math.min(s*t,s*o),Math.max(s*t,s*o),u-.14,u+.14,y+11.3,y+11.6)}
+   hip('shake',f,-o,o,-o,o,y+14.8,y+21,.7);for(const s of[-1,1]){for(const v of[-3,0,3]){winU(f,s*o,v,s,y+12.8,.8,.6);winV(f,v,s*o,s,y+12.8,.8,.6)}winU(f,s*t,0,s,y+9,.6,.5);winV(f,0,s*t,s,y+9,.6,.5);winU(f,s*r,0,s,y+4.9,.45,.9)}});
   // gate tower: all timber, passage, drawbridge on two chains over the ditch, trestle bridge to the dam end
   {const[x,z,a,y,G]=C.gate,f=fr(x,z,a),q=5.2,F=y+1.3,g=u=>G[Math.min(G.length-1,Math.max(0,Math.round(u/2)))];
    for(const s of[-1,1])boxAt('gal',f,-q,q,s>0?1.9:-q,s>0?q:-1.9,y-4,F+4);boxAt('gal',f,-q,q,-q,q,F+3.6,y+11);boxAt('plank',f,-q-.2,q,-1.9,1.9,y-1,F);
@@ -460,7 +463,12 @@ const isl=new THREE.Group();isl.name='Castle_island_1778';for(const k in S){cons
    if(n==='klet')door(0);
    if(n==='kon')for(const u of[-4,0,4])winV(f,u,-W,-1,y+.05,1.6,2)}
   {const[x,z,a,l,w,g0,g1]=C.garden,f0=fr(x,z,a),y=0,f=(u,Y,v)=>f0(u,Y+(g0+g1)/2+(g1-g0)*u/l,v);for(let k=0;k<10;k++){const u=-l/2+k*l/10;boxAt('soil',f,u+.1,u+.95,-w/2,w/2,y-1,y+.22);for(let v=-w/2+.3;v<w/2;v+=.55)boxAt(k<5?'leaf':'leaf2',f,u+.25,u+.8,v,v+.36,y+.2,y+(k<5?.42:.85))}}
-  {const[x,z,a,y]=C.church,f=fr(x,z,a);boxAt('gal',f,-7.7,4.6,-3.6,3.6,y-1.5,y+6);gable('shake','gal',f,-7.7,4.6,-3.6,3.6,y+6,y+10);boxAt('gal',f,4.6,7.7,-2.2,2.2,y-1.5,y+4);gable('shake','gal',f,4.6,7.7,-2.2,2.2,y+4,y+6.5);lathe('gal',f,-1,0,[[2.2,y+8],[2.2,y+12]],8);onion('shake',f,-1,0,2.1,y+12);winU(f,-7.7,0,-1,y,1.5,2.4);for(const s of[-1,1])row(f,-7,4,s*3.6,s,y+2.6,.8,1.5,3.4)}
+  // church: the inventory only counts it; body, polygonal ends, steep roof and small spire after D. Strukov's drawing of the 17th-c. church on the old castle
+  {const[x,z,a,y]=C.church,f=fr(x,z,a),L=6.4,W=3.9,H=y+5,T=y+11.2,s=soup('gal'),r=soup('shake'),P=k=>[[L,-1.7],[L,1.7],[3.6,W],[-3.6,W],[-L,1.7],[-L,-1.7],[-3.6,-W],[3.6,-W]].map(([u,v])=>[u*k,v*k]),p=P(1),e=P(1.07);
+   for(let i=0;i<8;i++){const[A,B]=p[i],[C1,E]=p[(i+1)%8];s.quad(f(A,y-1.5,B),f(A,H,B),f(C1,H,E),f(C1,y-1.5,E));const[g,h]=e[i],[k,l]=e[(i+1)%8],R=u=>f(Math.sign(u)*2.6,T,0);
+    Math.sign(g)===Math.sign(k)?r.tri(f(g,H-.3,h),R(g),f(k,H-.3,l)):r.quad(f(g,H-.3,h),R(g),R(k),f(k,H-.3,l));boxAt('beam',f,A-.16,A+.16,B-.16,B+.16,y-1.5,H)}
+   lathe('gal',f,0,0,[[.55,T-.8],[.55,T+.6]],8);lathe('shake',f,0,0,[[.6,T+.6],[.85,T+1],[.7,T+1.5],[.22,T+2],[.12,T+4.4],[0,T+4.5]],8);cross(f,0,0,T+4.3,1.6);
+   winU(f,-L,0,-1,y,1.3,2.3);for(const q of[-1,1])for(const u of[-1.7,1.7])winV(f,u,q*W,q,y+2.8,.7,.9)}
   // footbridge over the inner ditch
   {const[x,z,a,l,p,q]=C.dbr,f=fr(x,z,a),y=u=>p+(q-p)*(u/l+.5)+.25;for(let u=-l/2;u<l/2-.01;u+=1)boxAt('plank',f,u,u+.94,-1.3,1.3,y(u)-.2,y(u));for(const s of[-1,1]){for(let k=0;k<=6;k++){const u=-l/2+.3+k*(l-.6)/6;boxAt('beam',f,u-.12,u+.12,s*1.2-.12,s*1.2+.12,y(u)-4,y(u)+1)}rod('beam',pt(f(-l/2,y(-l/2)+1,s*1.2)),pt(f(l/2,y(l/2)+1,s*1.2)),.07)}}
   // mouth of the secret passage to the Dnieper
@@ -472,7 +480,7 @@ const isl=new THREE.Group();isl.name='Castle_island_1778';for(const k in S){cons
    for(const v of[-3.9,3.9]){boxAt('plank',f,-7.5,-.2,v-.6,v+.6,4.75,4.85);boxAt('race',f,-7.5,-.1,v-.55,v+.55,4.85,5);for(const s of[-1,1]){boxAt('plank',f,-7.5,-.2,v+s*.6-.05,v+s*.6+.05,4.75,5.2);boxAt('beam',f,-3.6,-3.3,v+s*.5-.1,v+s*.5+.1,-3,4.75)}}}
  }
  Object.assign(M,{shake:['#7d7466',1],race:['#6f97a0',.3],course:['#a08069',1],beam:['#54422f',1],dark:['#241f19',1],bronze:['#7a6234',.45],log3:['#8c6c46',1],soil:['#5b4632',1],leaf:['#5f7d3c',1],leaf2:['#7f9a4a',1]});
- M.stone2=['#b9a893',1];M.gal=['#7a6044',1];M.roof2=['#6f6656',1];
+ M.stone2=['#ffffff',1,rubble];M.gal=['#7a6044',1];M.roof2=['#6f6656',1];
  const cs=new THREE.Group();cs.name='Castle_1560_hypothesis';for(const k in S){const m=mk(k,S[k].geo());m.name='castle_'+k;cs.add(m)}cs.visible=false;root.add(cs);
  // the long house itself, as on the plan
  for(const k in S)delete S[k];

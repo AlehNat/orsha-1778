@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
 import {GLTFExporter} from 'three/examples/jsm/exporters/GLTFExporter.js';
 import {build} from './build.js';
-import D from './data.json';import ground from './ground.jpg';import ground98 from './ground98.jpg';import okroads from './okroads.webp';import plan from './plan.jpg';import INFO from './info.js';
+import D from './data.json';import ground from './ground.jpg';import ground98 from './ground98.jpg';import okroads from './okroads.webp';import plan from './plan.jpg';import rubble from './rubble.jpg';import INFO from './info.js';
 const $=s=>document.querySelector(s),q=new URLSearchParams(location.hash.slice(1));
 const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:q.has('shot')});r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;document.body.prepend(r.domElement);
 const sc=new THREE.Scene();sc.background=new THREE.Color('#d5dfe2');sc.fog=new THREE.Fog('#d5dfe2',1800,4200);
@@ -15,13 +15,14 @@ if(innerWidth<=640)$('#pan').open=false;
 let dirty=2,go=null;const draw=()=>dirty=2;ct.addEventListener('change',draw);
 const view=(n,now)=>{const[p,t]=views[n].map(a=>new THREE.Vector3(...a));if(now){cam.position.copy(p);ct.target.copy(t);ct.update()}else go={p,t,k:0,a:cam.position.clone(),b:ct.target.clone()};draw()};
 const size=()=>{r.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<.8?60:42;$('#art').hidden||innerWidth>640?cam.clearViewOffset():cam.setViewOffset(innerWidth,innerHeight,0,innerHeight*.29,innerWidth,innerHeight);cam.updateProjectionMatrix();draw()};addEventListener('resize',size);
-const[tg,tp,t98,okr]=await Promise.all([load(ground),load(plan),load(ground98),load(okroads)]);const W=build(D,tg);sc.add(W.root);
+const[tg,tp,t98,okr,tr]=await Promise.all([load(ground),load(plan),load(ground98),load(okroads),load(rubble)]);tr.wrapS=tr.wrapT=THREE.RepeatWrapping;const W=build(D,tg,tr);sc.add(W.root);
 const labs=[],seen=new Set();const add=(t,x,y,z,c,k)=>{const e=document.createElement('div');e.className='lab '+c;e.textContent=t;$('#labs').append(e);labs.push({e,k,v:new THREE.Vector3(x,y,z)})};
 for(const b of D.B)if(!seen.has(b.n)){seen.add(b.n);add(D.names[b.n],b.x??b.p[0][0],b.y+(b.ridge||10)+12,b.z??b.p[0][1],'b')}
 // labels with an article: the whole label is a button with an "i"
-for(const k in INFO){const b=D.B.find(b=>b.n===k),l=labs.find(l=>l.e.textContent===D.names[k]),e=document.createElement('button');e.className=l.e.className;e.textContent=D.names[k];e.insertAdjacentHTML('beforeend','<i aria-hidden="true">i</i>');e.title='Открыть статью';e.setAttribute('aria-label',D.names[k]+': открыть статью');l.e.replaceWith(e);l.e=e;l.v.y=b.y+b.ridge+2.5;e.onclick=()=>article(k,e)}
+const link=(k,l)=>{const e=document.createElement('button'),t=l.e.textContent;e.className=l.e.className;e.textContent=t;e.insertAdjacentHTML('beforeend','<i aria-hidden="true">i</i>');e.title='Открыть статью';e.setAttribute('aria-label',t+': открыть статью');l.e.replaceWith(e);l.e=e;e.onclick=()=>article(k,e)};
+for(const k in INFO){const b=D.B.find(b=>b.n===k);if(!b)continue;const l=labs.find(l=>l.e.textContent===D.names[k]);link(k,l);l.v.y=b.y+b.ridge+2.5}
 let from=null;const art=$('#art'),shut=()=>{art.hidden=true;document.body.classList.remove('art');size();if(from?.isConnected)from.focus({preventScroll:true});from=null};
-const article=(k,e)=>{const I=INFO[k];from=e||null;art.innerHTML=`<header><div><h2 id="arth">${I.title}</h2><p>${I.sub}</p></div><button id="x" aria-label="Закрыть">×</button></header><dl>${I.dates.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>${I.body.map(b=>b.h?`<h3>${b.h}</h3>`:b.img?`<figure><a href="img/${b.img}" target="_blank" rel="noopener"><img src="img/${b.img}" width="${b.w}" height="${b.hh}" alt="${b.alt}"></a><figcaption>${b.cap}</figcaption></figure>`:`<p>${b.p}</p>`).join('')}<h3>Источники</h3><ol>${I.src.map((s,i)=>`<li id="src${i+1}">${s}</li>`).join('')}</ol>`;
+const article=(k,e)=>{const I=INFO[k];from=e||null;if(I.layer&&!$(I.layer).checked){$(I.layer).checked=true;$(I.layer).onchange()}art.innerHTML=`<header><div><h2 id="arth">${I.title}</h2><p>${I.sub}</p></div><button id="x" aria-label="Закрыть">×</button></header><dl>${I.dates.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>${I.body.map(b=>b.h?`<h3>${b.h}</h3>`:b.img?`<figure><a href="img/${b.img}" target="_blank" rel="noopener"><img src="img/${b.img}" width="${b.w}" height="${b.hh}" alt="${b.alt}"></a><figcaption>${b.cap}</figcaption></figure>`:`<p>${b.p}</p>`).join('')}<h3>Источники</h3><ol>${I.src.map((s,i)=>`<li id="src${i+1}">${s}</li>`).join('')}</ol>`;
  art.hidden=false;document.body.classList.add('art');art.scrollTop=0;size();$('#x').onclick=shut;art.querySelectorAll('sup a').forEach(l=>l.onclick=v=>{v.preventDefault();$(l.getAttribute('href')).scrollIntoView({block:'center'})});art.focus({preventScroll:true})};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!art.hidden)shut()});
 for(const[t,x,z]of D.labels){add(t,x,W.heightAt(x,z)+9,z,'g',/^Замок/.test(t)?0:undefined);if(/^(Лавки|Постройка|Овраг)/.test(t))Object.assign(labs.at(-1),{far:420,inf:/^Лавки/.test(t)})}
@@ -32,6 +33,7 @@ for(const[t,x,z,,,y]of D.tolls){add(t,x,y+4.8,z,"b");Object.assign(labs.at(-1),{
 for(const[t,x,z,,,,y]of D.okop.gates){add(t,x,y+9,z,'b');labs.at(-1).ok=1}
 for(const[t,x,z,,,,hi]of D.mag){add(t,x,hi+13,z,'b',0);labs.at(-1).mg=1}
 for(const[t,x,z,h]of D.castle.labels)add(t,x,W.heightAt(x,z)+h,z,'b',1);
+add('Замок 1560 года',D.castle.dbr[0],D.castle.dbr[4]+16,D.castle.dbr[1],'b',1);link('cas',labs.at(-1));{const l=labs.find(l=>/^Замок \(/.test(l.e.textContent));l.e.className='lab b';link('cas',l)}
 for(const[t,x,z,h]of D.jes.labels){add(t,x,W.heightAt(x,z)+h,z,'g');Object.assign(labs.at(-1),{far:420,inf:/Кузница|Конюшня/.test(t)})}
 for(const[t,x,z,h]of D.up83.labels){add(t,x,W.heightAt(x,z)+h,z,'g');Object.assign(labs.at(-1),{far:700,up:1})}
 let magOn=false;const on=(id,f)=>{const e=$(id);e.onchange=()=>{f(e.checked);draw()};if(q.has(id.slice(1)))e.checked=q.get(id.slice(1))==='1';f(e.checked)};
