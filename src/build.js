@@ -46,7 +46,7 @@ export function build(D,groundTex){
   const f=fr(b.x,b.z,b.a),y=b.y,L=b.L/2,W=b.W/2,H=y+b.h,R=y+b.ridge,w=b.mat,base=y-2.5;
   const rf=w==='wood'?'shingle':w==='white'?(b.n==='res'?'shingle':'green'):'tile';
   if(b.style==='bar'){boxAt(w,f,-L,L,-W,W,base,H);(w==='wood'?gable(rf,w,f,-L,L,-W,W,H,R):hip(rf,f,-L,L,-W,W,H,R));
-   const fl=b.dorm?3:b.h>5.4?2:1;for(const e of[-1,1])for(let i=0;i<fl;i++)for(const v of b.W>8?[-W*.5,0,W*.5]:[0])winU(f,e*L,v,e,y+1.1+i*b.h/fl,1,1.5);for(let i=0;i<fl;i++)for(const s of[-1,1]){row(f,-L+1,L-1,s*W,s,y+1.1+i*b.h/fl,1,1.5,4);}
+   const fl=b.ref?0:b.dorm?3:b.h>5.4?2:1;if(b.ref){for(const s of[-1,1])row(f,-L+1,L-1,s*W,s,y+1.5,1.2,2.2,3.4);for(const v of[-2.2,2.2])winU(f,L,v,1,y+1.5,1.2,2.2),winU(f,-L,v,-1,y+1.5,1.2,2.2)}else for(const e of[-1,1])for(let i=0;i<fl;i++)for(const v of b.W>8?[-W*.5,0,W*.5]:[0])winU(f,e*L,v,e,y+1.1+i*b.h/fl,1,1.5);for(let i=0;i<fl;i++)for(const s of[-1,1]){row(f,-L+1,L-1,s*W,s,y+1.1+i*b.h/fl,1,1.5,4);}
    if(b.dorm)for(const u of[-L*.45,L*.45])for(const s of[-1,1]){const v=s*W*.62;boxAt(w,f,u-1,u+1,Math.min(v,v-s*2.5),Math.max(v,v-s*2.5),H,H+3.6);winV(f,u,v,s,H+1.9,1,1.2);gable(rf,w,f,u-1.2,u+1.2,Math.min(v,v-s*2.5),Math.max(v,v-s*2.5),H+3.6,H+4.6,.1)}
   }else if(b.style==='jes'){ // plan c.1835: nave 25 m, transept 33 m, chancel 15 m; facade from the 1835 drawing
    const N=12.6;boxAt(w,f,L-32.9,L,-N,N,base,H);gable(rf,w,f,L-32.9,L-.4,-N,N,H,R);
@@ -66,6 +66,8 @@ export function build(D,groundTex){
    else if(b.use==='gate'){gable(rm,k,f,-L,L,-W*.55,W*.55,H,R-1.2,.5);boxAt(k,f,-3,3,-W,W,H,H+.6);gable(rm,k,fr(b.x,b.z,b.a+Math.PI/2),-W,W,-3,3,H+.6,R,.5);for(const s of[-1,1]){winV(f,0,s*(W+.02),s,y+.05,3.2,3.2);for(const t of[-1,1])winV(f,t*L*.65,s*W,s,y+1.2,.9,1)}}
    else{gable(rm,k,f,-L,L,-W,W,H,R,.6);if(b.use==='forge'){ck(-L*.45,0,R+1.3,.75);winV(f,1,W+.02,1,y+.05,2.4,2.3);winU(f,L,0,1,y+1.1,.8,.8);boxAt('wood',f,2.8,4.2,W+1,W+1.6,y+.6,y+.8);boxAt('iron',f,3.1,3.8,W+1.1,W+1.5,y+.8,y+1.05)}
     else{for(const u of[-L*.6,0,L*.6])winV(f,u,W+.02,1,y+.05,2.2,2.4);row(f,-L+1,L-1,-W,-1,y+1.8,.7,.5,3.5)}}inf=false;
+  }else if(b.style==='joct'){ // octagon of the covered passage: look assumed
+   const q=W/Math.cos(Math.PI/8);lathe(w,f,0,0,[[q,base],[q,H],[0,H]],8);lathe(rf,f,0,0,[[q+.4,H-.1],[0,R]],8);for(const[u,v,U]of[[W,0,1],[-W,0,-1]])winU(f,u,v,U,y+1.3,1,1.6)
   }else if(b.style==='jschool'){ // school and bursa: one storey, pilasters, entrance annex (drawn on the 1778 plan) with a two-tier baroque gable and the school bell
    boxAt(w,f,-L,L,-W,W,base,H);hip(rf,f,-L,L,-W,W,H,R);for(const s of[-1,1]){for(const [p,q] of s<0?[[-L+1,-5.4],[5.4,L-1]]:[[-L+1,L-1]])row(f,p,q,s*W,s,y+1.2,1,1.7,3.6);boxAt('trim',f,-L-.15,L+.15,Math.min(s*W,s*(W+.2)),Math.max(s*W,s*(W+.2)),H-.45,H)}
    for(let i=0;i<=8;i++){const u=-L+.35+i*(2*L-.7)/8;if(Math.abs(u)>5.2)boxAt('trim',f,u-.3,u+.3,-W-.22,-W,y,H-.4)}for(const s of[-1,1])winU(f,s*L,0,s,y+1.2,1,1.7);

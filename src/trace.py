@@ -136,13 +136,17 @@ def ch(n,style,cx,cy,deg,L,Wd,hh,ridge,mat='stone',**k):
     q=affinity.translate(affinity.rotate(box(-L/2,-Wd/2,L/2,Wd/2),deg,origin=(0,0)),cx,cy);occ.append(q.buffer(6))
     B.append(dict(k='ch',n=n,style=style,x=(cx-CX)*K,z=(cy-CY)*K,a=math.radians(deg),L=L*K,W=Wd*K,h=hh,ridge=ridge,mat=mat,y=min(z(x,y) for x,y in q.exterior.coords),**k))
 def bar(n,cx,cy,deg,L,Wd,hh,ridge,mat='stone',**k):ch(n,'bar',cx,cy,deg,L,Wd,hh,ridge,mat,**k)
-# Jesuits: general plan of c.1835 (1 px = 0.3387 m, bar of 10 sazhen = 63 px), church centre at (250,345) of that sheet
+# Jesuits: general plan of c.1835 (1 px = 0.3387 m, bar of 10 sazhen = 63 px), church centre at (250,345) of that sheet; the church stands 4.5 deg askew on the sheet, turned back here, which also fits the black buildings of the 1778 plan
 def J(x,y):
-    a,b=(x-250)*.3387/K,(y-345)*.3387/K;return 2727.5-.891*a-.454*b,1877+.454*a-.891*b
+    a,b=(x-250)*.3387/K,(y-345)*.3387/K;a,b=a*.9969+b*.0785,b*.9969-a*.0785;return 2727.5-.891*a-.454*b,1877+.454*a-.891*b
 def jb(x,y,deg,Lm,Wm,h,r,**k):ch('jes',k.pop('style','bar'),*J(x,y),deg,Lm/K,Wm/K,h,r,**k)
 ch('jes','jes',2727.5,1877,63,46.4/K,33/K,18.5,25)
-jb(349,364,160,35,8.8,4.5,7,style='jschool');jb(339,398,243,13,4,4.5,6)
-jb(332,478,243,44,16.5,9.2,14,style='coll');jb(415,515,155,36,12,9.2,13.7);jb(290,500,153,13,8.5,7,10)
+jb(349,368,153.9,35,8.8,4.5,7,style='jschool')   # school: 35 m on the 1778 plan, longer (up to the yard wall) on that of 1835
+# covered passage: octagon with one corridor to the college and one to the presbytery (plan of 1835; Levko 2004, fig. 48b no. 4). Not drawn on the 1778 plan
+jb(338.7,388,153,6.4,6.4,4.3,6.8,style='joct');jb(336,405,243,10,3,3.4,4.8);jb(312,386.5,153,14,3,3.4,4.8)
+jb(331,478,244,44,16.5,9.2,14,style='coll');jb(411,515,152.8,38,12,9.2,13.7)
+jb(288,499,153,13,8.5,5.3,8.3,ref=1)   # refectory, one storey (Levko p. 163, drawing of c.1841)
+ch('jes','bar',2758.7,1912.5,-40,6/K,6/K,3.6,6.2)   # small black (stone) building in the south wall on the 1778 plan, use unknown
 bar('jes',2596,1919,14.5,60,16,9.5,15,dorm=1)
 # The yard. Grey (timber) buildings of the 1778 plan; uses after the numbered plan of the early 19th c. (Rusiecki p. 65). That later yard was larger, so only its order is followed
 ch('jes','jserv',2558,1873,116.1,35.5/K,17.3/K,3.8,11,'wood',use='brew')
@@ -151,7 +155,7 @@ ch('jes','jserv',2695,1942,-6.5,18.9/K,11.9/K,3.8,8.5,'wood',use='gate')
 # stable and forge are on the later plans only, along the far fence: places and sizes assumed
 ch('jes','jserv',2636,1798,-24.2,30/K,7/K,3,6.8,'log',use='stable');ch('jes','jserv',2589,1818,-24.2,8.8/K,5.5/K,2.8,5.6,'log',use='forge')
 jyard=[(2558,1873),(2715,1775),(2695,1942)]
-jwall=[(2680,1812),(2706,1783)]   # wall from the refectory to the pharmacy, dividing garden and service yard as on the plan of 1835
+jwall=[(2707,1940),(2738.7,1932.5),(2760,1906),(2789.5,1888),(2798.7,1868.7),(2796,1860),(2781,1850),(2745,1805),(2708.7,1753.7),(2571,1814),(2521,1910),(2564,1918),(2627.5,1935),(2684,1948.5)]   # yard wall, open at the gatehouse; black line of the 1778 plan, stone after Levko p. 163 (north side: only a thin line on that plan)
 jgard=[(2684,1812),(2709,1787),(2724,1784),(2729,1781),(2788,1862),(2784,1886),(2771,1893),(2751,1845),(2722,1842),(2700,1850)]
 jcourt=[(2636,1862),(2664,1850),(2680,1880),(2658,1890),(2640,1892)]
 # Trinitarians: survey of 1833 (1 px = 0.166 m, from the 40-sazhen bar of its general plan), church centre at (824,410) of that sheet
@@ -453,7 +457,7 @@ _fc=affinity.translate(affinity.rotate(box(-16.2/K,-3.6/K,24/K,3.6/K),-38.5,orig
 nofc=lambda w:[s for s in w if not LineString([(s[0]/K+CX,s[1]/K+CY),(s[2]/K+CX,s[3]/K+CY)]).intersects(_fc)]
 nobz=lambda w:[s for s in w if not LineString([(s[0]/K+CX,s[1]/K+CY),(s[2]/K+CX,s[3]/K+CY)]).intersects(bzh.union(bzc))]
 trw=nw((180,805),(565,910),(495,1105))
-walls=dict(stone=wall(jwall)+nobz(wall(cl(mon['basy']))+wall(cl(mon['basg'])))+wall(trw),fence=nofc(sum([wall(cl(mon[k])) for k in('jes','bern','fran','nun','mis','ili','dom')],[]))+wall(nyard[:2])+wall(nyard[2:]),ruin=wall([(2893,1994),(2893,2072),(2777,2128),(2692,2125)])+wall([(2808,2145),(2896,2142),(2896,2255)]))
+walls=dict(stone=wall(jwall)+nobz(wall(cl(mon['basy']))+wall(cl(mon['basg'])))+wall(trw),fence=nofc(sum([wall(cl(mon[k])) for k in('bern','fran','nun','mis','ili','dom')],[]))+wall(nyard[:2])+wall(nyard[2:]),ruin=wall([(2893,1994),(2893,2072),(2777,2128),(2692,2125)])+wall([(2808,2145),(2896,2142),(2896,2255)]))
 # Castle wall round the whole hill, as in O. N. Levko's reconstruction (2004, fig. 34: old hillfort and the enclosed suburb, five towers, ditch inside), 4-5 m within the rim; clockwise from the gate.
 # Order of the towers from the inventory: 2 to the left of the entrance, 3, 4 "up the Dnieper" with the passage to the water, 5
 cv=[(2697,2125),(2681,2092),(2705,2057),(2763,2031),(2829,1990),(2895,1987),(2908,2012),(2908,2086),(2908,2228),(2895,2277),(2862,2283),(2794,2249),(2741,2196),(2702,2145)];cT=[0,2,5,7,9];nV=len(cv);tw=[cv[i] for i in cT]
@@ -613,7 +617,7 @@ for k_ in('stone','fence'):
     print('OKOP',k_,'segments',n_)
 assert not set(okop['trees'])&set(post['trees'])
 D=dict(okop=okop,post=post,tolls=tolls,mag=mag,shops=[[*M([(x,y)])[0],round(a,3),*[round(float(f_(gm(*c) for c in list(q.exterior.coords)[:4])),2) for f_ in(min,max)]] for (x,y,a),q in zip(shops,_sp)],alley=[s_ for o_ in(-6.3,6.3) for s_ in seg([ap(0,o_),ap((Y1-3-ap(0,o_)[1])/_au[1]*K,o_)],5)]+[s_ for o_ in(-5.5,5.5) for s_ in seg([q for q in [dp(t,o_) for t in np.arange(0,_dn-2,5)] if q[1]>Y0+4],5)],apron=[[M([(2628,2110),(2628,2138)]),5],[M([(2632,2134),(2597,2157)]),5]],pond=base64.b64encode((PG*100).astype('<i2').tobytes()).decode(),damY=4.0,bridgeY=[round(z(2752-18*.584,1980-18*.812),2),round(z(2770+18*.584,2005+18*.812),2)],K=K,ext=[*M([(X0,Y0)])[0],*M([(X1,Y1)])[0]],nx=len(xs),nz=len(ys),hgt=base64.b64encode((G*100).astype('<i2').tobytes()).decode(),B=B,names=names,houses=hs,trees=[[round((x-CX)*K,1),round((y-CY)*K,1),round(s,1),round(z(x,y),1)] for x,y,s in trees],walls=walls,castle=cas,
- up83=up83,jes=dict(beds=[[*M([(b[0],b[1])])[0],round(b[2],3),b[3],round(float(z(b[0],b[1])),2)] for b in jbeds],court=jstones,labels=[[t_,*M([p_])[0],h_] for t_,p_,h_ in[('Башня с часами',(2657,1822),24),('Школа и бурса',(2684,1892),12),('Пивоварня, пекарня, солодовня',(2558,1873),14),('Кузница',(2589,1818),9),('Конюшня',(2636,1798),10),('Аптека',(2715,1775),12),('Сад',(2752,1830),8),('Лекарственные травы',(2722,1795),4),('Ворота',(2695,1942),11)]]),
+ up83=up83,jes=dict(beds=[[*M([(b[0],b[1])])[0],round(b[2],3),b[3],round(float(z(b[0],b[1])),2)] for b in jbeds],court=jstones,labels=[[t_,*M([p_])[0],h_] for t_,p_,h_ in[('Башня с часами',(2657,1822),24),('Школа и бурса',(2684,1892),12),('Трапезная',J(286,500),11),('Крытый переход',J(338.7,388),9),('Пивоварня, пекарня, солодовня',(2558,1873),14),('Кузница',(2589,1818),9),('Конюшня',(2636,1798),10),('Аптека',(2715,1775),12),('Сад',(2752,1830),8),('Лекарственные травы',(2722,1795),4),('Ворота',(2695,1942),11)]]),
  dam=M([(2650,1968),(2592,2148)]),ferry=M([(2690,1379)])[0],bridge=M([(2752,1980),(2770,2005)]),north=[-188,-235],labels=[['Замок (валы и руины)',*M([(2830,2090)])[0]],['Днепр',*M([(3010,2060)])[0]],['Оршица',*M([(2100,2310)])[0]],['Перевоз через Днепр',*M([(2690,1379)])[0]],['Заднепровье',*M([(3330,2330)])[0]],['Новая площадь (проект)',*M([(2505,1735)])[0]],['Старый торг Заоршичья',*M([(2532,2303)])[0]],['Овраг',*M([(2985,3150)])[0]],['Лавки (условно)',*M([(2503,2320)])[0]],['Постройка у дороги в Могилёв',*M([(3116,3198)])[0]],['Дорога вверх по Оршице',*M([(1430,2771)])[0]],['Дорога из Межева',*M([(1330,1488)])[0]],['Дорога в Дубровно',*M([(3105,1010)])[0]],['Дорога в Дубровно',*M([(3502,1050)])[0]],['Дорога в Романово',*M([(3830,1800)])[0]],['Дорога в Смоляны',*M([(1935,3010)])[0]],['Дорога в Могилёв и Толочин',*M([(3215,3190)])[0]]])
 json.dump(D,open('src/data.json','w'),ensure_ascii=False,separators=(',',':'))
 per=sum(math.dist(a,b) for a,b in zip(cl(cv),cl(cv)[1:]))*K
