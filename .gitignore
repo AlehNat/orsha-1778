@@ -3,6 +3,8 @@
 !/.gitignore
 !/.nojekyll
 !/README.md
+!/LICENSE
+!/LICENSE-CC-BY-4.0.txt
 !/index.html
 !/preview.jpg
 !/package.json
