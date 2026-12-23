@@ -454,8 +454,9 @@ nofc=lambda w:[s for s in w if not LineString([(s[0]/K+CX,s[1]/K+CY),(s[2]/K+CX,
 nobz=lambda w:[s for s in w if not LineString([(s[0]/K+CX,s[1]/K+CY),(s[2]/K+CX,s[3]/K+CY)]).intersects(bzh.union(bzc))]
 trw=nw((180,805),(565,910),(495,1105))
 walls=dict(stone=wall(jwall)+nobz(wall(cl(mon['basy']))+wall(cl(mon['basg'])))+wall(trw),fence=nofc(sum([wall(cl(mon[k])) for k in('jes','bern','fran','nun','mis','ili','dom')],[]))+wall(nyard[:2])+wall(nyard[2:]),ruin=wall([(2893,1994),(2893,2072),(2777,2128),(2692,2125)])+wall([(2808,2145),(2896,2142),(2896,2255)]))
-# the northern enclosure of the hill as outlined on the plan (1.02 ha, 425 m round = the 199 sazhens of stone wall of 1654), clockwise from the gate
-cv=[(2694.5,2109.5),(2695,2095),(2790,2012),(2827,1990),(2895,1991),(2895,2077),(2775,2129),(2694,2124)];cT=[0,2,4,5,6];nV=len(cv);tw=[cv[i] for i in cT]
+# Castle wall round the whole hill, as in O. N. Levko's reconstruction (2004, fig. 34: old hillfort and the enclosed suburb, five towers, ditch inside), 4-5 m within the rim; clockwise from the gate.
+# Order of the towers from the inventory: 2 to the left of the entrance, 3, 4 "up the Dnieper" with the passage to the water, 5
+cv=[(2697,2125),(2681,2092),(2705,2057),(2763,2031),(2829,1990),(2895,1987),(2908,2012),(2908,2086),(2908,2228),(2895,2277),(2862,2283),(2794,2249),(2741,2196),(2702,2145)];cT=[0,2,5,7,9];nV=len(cv);tw=[cv[i] for i in cT]
 # the 1560 inventory: 5 towers in order from the gate, 101 timber compartments along the wall, church, the royal court building by building, 28 houses. Layout and sizes are invented
 tm_=[((x-CX)*K,(y-CY)*K) for x,y in cv];zm=lambda x,y:float(z(x/K+CX,y/K+CY));cP=Polygon(tm_);R2=np.random.default_rng(1560);GD=3.0
 def trim(i):
@@ -471,19 +472,21 @@ for (p,u,t0,t1),n in zip(eds,nc):
     for k in range(n):
         c=p+u*(t0+(k+.5)*w)+np.array([-u[1],u[0]])*(1.05+GD/2);cells.append([round(c[0],2),round(c[1],2),round(math.atan2(u[1],u[0]),4),round(w,3),round(zm(*c),2)])
 rect_=lambda x,y,a,l,w:affinity.translate(affinity.rotate(box(-l/2,-w/2,l/2,w/2),a,origin=(0,0),use_radians=True),x,y)
-q90=math.pi/2;_g,_f=np.array(tm_[5]),np.array(tm_[6]);_u=(_f-_g)/np.hypot(*(_f-_g));sA=math.atan2(_u[1],_u[0])
-al=lambda t,w:tuple(round(float(v),2) for v in _g+_u*t+np.array([-_u[1],_u[0]])*(1.05+GD+.7+w/2))   # t metres from tower 4 along the south wall, inside
+q90=math.pi/2;_g,_f=[np.array(M([q])[0]) for q in((2895,2077),(2775,2129))];_u=(_f-_g)/np.hypot(*(_f-_g));sA=math.atan2(_u[1],_u[0])
+al=lambda t,w:tuple(round(float(v),2) for v in _g+_u*t+np.array([-_u[1],_u[0]])*(1.05+GD+.7+w/2))   # t metres along the edge of the inner ditch, on the court's side
 # name, x, z, angle, length, width, wall height
 court=[('svet1',213.6,-23,q90,25,6.4,3.4),('svet2',213.6,-2.9,q90,12,6,3.2),('pek',212.4,11.2,q90,12.5,6,3),('kuh',*al(29,5.6),sA,11.5,5.6,2.8),('izba',*al(40.5,4.8),sA,5,4.8,2.6),
  ('svir',186.5,-31.5,-q90,6,5.6,6),('svir',186.5,-23,-q90,6,5.6,6),('klet',186.5,-14.4,-q90,5,4.6,2.8),('klet',186.5,-7.8,-q90,5,4.6,2.8),('klet',186.7,-1.6,-q90,4,3.8,2.5),('klet',186.7,3.6,-q90,3.4,3.4,2.4),('pivn',186.7,9.4,0.,4.6,4,1.2),('kon',*al(53,4.8),sA+math.pi,13,4.8,2.7)]
+Dt=affinity.scale(affinity.translate(dip.buffer(5),-CX,-CY),K,K,origin=(0,0))   # inner ditch in metres
+dA,dB=[tuple(M([q])[0]) for q in((2806,2121),(2817,2151))]   # footbridge over it, assumed
 gard=(199.3,6.5,0.,12.5,8.5);chR=(140,8,-.05,15.5,7.4)
-inn=cP.buffer(-(1.05+GD+.5)).difference(unary_union([Point(tm_[i]).buffer(6.4) for i in cT]));used=unary_union([rect_(*c[1:6]).buffer(1.2) for c in court]+[box(186,-36,212,14),rect_(*gard).buffer(.6),rect_(*chR).buffer(4),LineString([tm_[0],(118,24),(150,19),(196,17)]).buffer(2.5)])
+inn=cP.buffer(-(1.05+GD+.5)).difference(unary_union([Point(tm_[i]).buffer(6.4) for i in cT]));used=unary_union([rect_(*c[1:6]).buffer(1.2) for c in court]+[box(186,-36,212,14),rect_(*gard).buffer(.6),rect_(*chR).buffer(4),LineString([tm_[0],(118,24),(150,19),(196,17)]).buffer(2.5),LineString([(140,19),dA,dB,(176,120)]).buffer(2),Dt.buffer(3)])
 for c in court:assert inn.contains(rect_(*c[1:6])),(c[0],c[1:3],rect_(*c[1:6]).difference(inn).area)
 for i,c in enumerate(court):
     for d in [*court[:i],('gard',*gard)]:assert not rect_(*c[1:6]).buffer(.4).intersects(rect_(*d[1:6])),(c[0],d[0],c[1:3],d[1:3])
 ch_=[];tries=0
 while len(ch_)<28 and tries<60000:
-    tries+=1;x,y=R2.uniform(72,218),R2.uniform(-42,56);e=min(eds,key=lambda e:abs(e[1][0]*(y-e[0][1])-e[1][1]*(x-e[0][0])));l,w=R2.uniform(5.5,8),R2.uniform(4.4,5.4);r=rect_(x,y,math.atan2(e[1][1],e[1][0])+q90*R2.integers(2),l,w)
+    tries+=1;x,y=R2.uniform(66,232),R2.uniform(-46,174);e=min(eds,key=lambda e:abs(e[1][0]*(y-e[0][1])-e[1][1]*(x-e[0][0])));l,w=R2.uniform(5.5,8),R2.uniform(4.4,5.4);r=rect_(x,y,math.atan2(e[1][1],e[1][0])+q90*R2.integers(2),l,w)
     if inn.contains(r) and not used.intersects(r):used=used.union(r.buffer(2.2));ch_.append([round(x,2),round(y,2),round(math.atan2(e[1][1],e[1][0])+0,2),round(l,1),round(w,1),round(zm(x,y),2),r])
 for c in ch_:
     o=max(((c[2]+d,rect_(c[0],c[1],c[2]+d,c[3],c[4]).symmetric_difference(c[6]).area) for d in(0,q90)),key=lambda t:-t[1]);c[2]=round(o[0],2);c.pop()
@@ -494,15 +497,17 @@ for i in range(nV):
 zz_=[zm(*a_[0]) for a_ in pp0];m_=len(pp0);Hs=[float(np.mean([zz_[(k+d)%m_] for d in range(-3,4)])) for k in range(m_)]
 for k,(a_,i,c_,n) in enumerate(pp0):
     b_=pp0[(k+1)%m_][0];prof.append([*[round(float(v),2) for v in(*a_,*b_,Hs[k],Hs[(k+1)%m_])],round(tn[i],3) if c_==0 else 0,round(tn[(i+1)%nV],3) if c_==n-1 else 0])
+print('castle wall m',round(cP.length),'ha',round(cP.area/1e4,2),'inside the rim px',[round(castle.exterior.distance(Point(q))*(1 if castle.contains(Point(q)) else -1),1) for q in cv])
 def shore(p):   # way down to the Dnieper, eastwards
     r=8
     while zm(p[0]+r,p[1]+.12*r)>1.35 and r<150:r+=1
     return p[0]+r-1,p[1]+.12*(r-1)
-pas=shore(tm_[5]);print('passage m',round(math.dist(pas,tm_[5])))
+pas=shore(tm_[cT[3]]);print('passage m',round(math.dist(pas,tm_[cT[3]])))
 cas=dict(prof=prof,cells=cells,court=[[*c,round(zm(c[1],c[2]),2)] for c in court],garden=[*gard,round(zm(gard[0]-6.25,gard[1]),2),round(zm(gard[0]+6.25,gard[1]),2)],houses=ch_,church=[*chR[:3],round(zm(*chR[:2]),2)],towers=[[*M([t])[0],round(z(*t),2)] for t in tw],
+ dbr=[*[round((p_+q_)/2,2) for p_,q_ in zip(dA,dB)],round(math.atan2(dB[1]-dA[1],dB[0]-dA[0]),4),round(math.dist(dA,dB),2),round(zm(*dA),2),round(zm(*dB),2)],
  gate=[*[round(v,2) for v in tm_[0]],round(math.pi,4),round(zm(*tm_[0]),2),[round(zm(tm_[0][0]-r,tm_[0][1]),2) for r in range(0,50,2)]],
  passage=[*[round(v,2) for v in pas],.12,round(zm(*pas),2)],
- labels=[['Воротная вежа, узвод на цепях',*tm_[0],24],['Вежа 2',*tm_[2],25],['Вежа 3: арсенал',*tm_[4],25],['Вежа 4, над Днепром',*tm_[5],25],['Вежа 5',*tm_[6],25],['Королевский двор',206,-10,14],['Церковь',140,8,17],['Тайник к Днепру',*pas,6],['Древний детинец (мыс за рвом)',198,92,5],['Став и млын 1560 (место условное)',25.3,76.5,11]])
+ labels=[['Воротная вежа, узвод на цепях',*tm_[0],24],['Вежа 2',*tm_[cT[1]],25],['Вежа 3: арсенал',*tm_[cT[2]],25],['Вежа 4, над Днепром',*tm_[cT[3]],25],['Вежа 5',*tm_[cT[4]],25],['Королевский двор',206,-10,14],['Церковь',140,8,17],['Тайник к Днепру',*pas,6],['Древнее городище',196,118,9],['Став и млын 1560 (место условное)',25.3,76.5,11]])
 # Crown stores on the castle hill: Nos. 3 and 4 of the project of 1778 (corn; arsenal and salt), drawn on the plan of 1781 and named as standing in 1798 (No. 3)
 mag=[]
 for t_,q_ in(('Хлебный и соляной магазейн',[(2880,2193),(2895,2193),(2895,2225),(2880,2225)]),('Цейхгауз (проект)',[(2879,2049),(2894,2049),(2894,2079),(2879,2079)])):

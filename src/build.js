@@ -449,6 +449,8 @@ const isl=new THREE.Group();isl.name='Castle_island_1778';for(const k in S){cons
    if(n==='kon')for(const u of[-4,0,4])winV(f,u,-W,-1,y+.05,1.6,2)}
   {const[x,z,a,l,w,g0,g1]=C.garden,f0=fr(x,z,a),y=0,f=(u,Y,v)=>f0(u,Y+(g0+g1)/2+(g1-g0)*u/l,v);for(let k=0;k<10;k++){const u=-l/2+k*l/10;boxAt('soil',f,u+.1,u+.95,-w/2,w/2,y-1,y+.22);for(let v=-w/2+.3;v<w/2;v+=.55)boxAt(k<5?'leaf':'leaf2',f,u+.25,u+.8,v,v+.36,y+.2,y+(k<5?.42:.85))}}
   {const[x,z,a,y]=C.church,f=fr(x,z,a);boxAt('gal',f,-7.7,4.6,-3.6,3.6,y-1.5,y+6);gable('shake','gal',f,-7.7,4.6,-3.6,3.6,y+6,y+10);boxAt('gal',f,4.6,7.7,-2.2,2.2,y-1.5,y+4);gable('shake','gal',f,4.6,7.7,-2.2,2.2,y+4,y+6.5);lathe('gal',f,-1,0,[[2.2,y+8],[2.2,y+12]],8);onion('shake',f,-1,0,2.1,y+12);winU(f,-7.7,0,-1,y,1.5,2.4);for(const s of[-1,1])row(f,-7,4,s*3.6,s,y+2.6,.8,1.5,3.4)}
+  // footbridge over the inner ditch
+  {const[x,z,a,l,p,q]=C.dbr,f=fr(x,z,a),y=u=>p+(q-p)*(u/l+.5)+.25;for(let u=-l/2;u<l/2-.01;u+=1)boxAt('plank',f,u,u+.94,-1.3,1.3,y(u)-.2,y(u));for(const s of[-1,1]){for(let k=0;k<=6;k++){const u=-l/2+.3+k*(l-.6)/6;boxAt('beam',f,u-.12,u+.12,s*1.2-.12,s*1.2+.12,y(u)-4,y(u)+1)}rod('beam',pt(f(-l/2,y(-l/2)+1,s*1.2)),pt(f(l/2,y(l/2)+1,s*1.2)),.07)}}
   // mouth of the secret passage to the Dnieper
   {const[x,z,a,y]=C.passage,f=fr(x,z,a);for(const s of[-1,1])boxAt('beam',f,-6,.4,s*1.1-.2,s*1.1+.2,y-1,y+1.9);boxAt('beam',f,-6,.6,-1.4,1.4,y+1.9,y+2.2);boxAt('earth',f,-7,-.2,-1.9,1.9,y+2.2,y+2.6);winU(f,.35,0,1,y,1.9,1.9)}
   // mill of 1560 below the dam: two working wheels, a third not finished
