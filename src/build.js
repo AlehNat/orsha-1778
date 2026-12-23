@@ -258,19 +258,29 @@ export function build(D,groundTex){
   }else if(b.style==='one'){const T=3.4;boxAt(w,f,-L,L,-W,W,base,H);gable(rf,w,f,-L+1,L,-W,W,H,R);lathe(w,f,-L,0,[[W*.65,base],[W*.65,H-1]],8);lathe(rf,f,-L,0,[[W*.73,H-1],[0,R-2]],8);
    boxAt(w,f,L-2*T,L+.6,-T,T,base,R+3);boxAt('trim',f,L-2*T-.3,L+.9,-T-.3,T+.3,R+2.7,R+3.3);baroque(w==='wood'?'shingle':'copper',w,f,L-T,0,T*.85,R+3.2);
    winU(f,L+.6,0,1,y,1.8,3.2);winU(f,L+.6,0,1,H-2.5,1.3,2.4);winU(f,L+.6,0,1,R-.6,1.3,2.2);for(const s of[-1,1])row(f,-L+1,L-2*T,s*W,s,y+b.h*.4,1.3,2.8,4.6);
-  }else if(b.style==='nativ'){ // Nativity church: u+ = entrance, altar u-; Greek cross, attic cube, big dome with lantern, four corner cupolas, round dormers
-   const q=5,A=H+2.7,g=fr(b.x,b.z,b.a+Math.PI/2),d='green',sh='shingle';
-   boxAt(w,f,-L,L,-q,q,base,H);boxAt(w,f,-q,q,-W,W,base,H);boxAt('stone',f,-L-.15,L+.15,-q-.15,q+.15,base,y+.5);boxAt('stone',f,-q-.15,q+.15,-W-.15,W+.15,base,y+.5);
-   for(const[a,M]of[[f,L],[g,W]]){boxAt('trim',a,-M-.3,M+.3,-q-.3,q+.3,H-.55,H-.1);boxAt('trim',a,-M-.12,M+.12,-q-.12,q+.12,H-1.5,H-1.25);
-    gable(sh,w,a,-M,M,-q,q,H,H+2.5,.35);
-    for(const k of[-1,1]){const E=k*M,e=(o,p)=>[Math.min(E,E+k*o),Math.max(E,E+k*o)];
-     for(const v of[-q+.45,-2.05,2.05,q-.45])boxAt('trim',a,...e(.13),v-.35,v+.35,y+.5,H-1.4);
-     {const p=soup(w),A0=a(E+k*.38,H-.1,-q-.3),B0=a(E+k*.38,H-.1,q+.3),C0=a(E+k*.38,H+2.45,0);p.tri(A0,B0,C0);p.tri(C0,B0,A0)}
-     {const s=soup('trim');for(const t of[-1,1])s.quad(a(E+k*.4,H-.1,t*(q+.35)),a(E+k*.4,H+.35,t*(q+.35)),a(E+k*.4,H+2.75,0),a(E+k*.4,H+2.3,0)),s.quad(a(E+k*.4,H+2.3,0),a(E+k*.4,H+2.75,0),a(E+k*.4,H+.35,t*(q+.35)),a(E+k*.4,H-.1,t*(q+.35)))}
-     const door=a===g||k>0;   // main door and two side doors; the altar end has a window instead
-     if(door){winU(a,E,0,k,y+.1,1.5,2.5);boxAt('stone',a,...e(1.1),-1.5,1.5,base,y+.12)}else winU(a,E,0,k,y+1.6,1.2,2.4);
-     winU(a,E,0,k,y+3.9,1.25,1.5);for(const v of[-3.2,3.2]){boxAt('trim',a,...e(.05),v-.8,v+.8,y+1.4,y+4.2);winU(a,E+k*.03,v,k,y+1.6,1.1,2.3)}}
-    for(const k of[-1,1])for(const s of[-1,1])winV(a,k*(q+M)/2,s*q,s,y+1.8,1,2.2)}
+  }else if(b.style==='nativ'){ // Nativity church: u+ = entrance (west), altar u-. Walls from the foundations dug in 1995-96 (Levko 2004, fig. 72): nave 11.5 m wide, ends 13.4 m, shallow apse; attic cube, dome with lantern, four corner cupolas and round dormers from photographs
+   const q=5,N=5.75,A=H+2.7,g=fr(b.x,b.z,b.a+Math.PI/2),d='green',sh='shingle',AP=3.3,AD=1.6,arc=[-3,-2,-1,0,1,2,3].map(i=>[-L-AD*Math.cos(i*Math.PI/6),AP*Math.sin(i*Math.PI/6)]);
+   const ar=v=>v.toArray?v.toArray():[...v],c0=ar(f(0,y+3,0)),two=(m,...p)=>{const[a,b,c]=p.map(ar),n=[0,1,2].map(i=>(b[(i+1)%3]-a[(i+1)%3])*(c[(i+2)%3]-a[(i+2)%3])-(b[(i+2)%3]-a[(i+2)%3])*(c[(i+1)%3]-a[(i+1)%3])),o=n.reduce((t,v,i)=>t+v*((a[i]+b[i]+c[i])/3-c0[i]),0);if(o<0)p.reverse();p.length===3?soup(m).tri(...p):soup(m).quad(...p)}; // one face, turned outwards
+   for(const[m,o,y0,y1]of[[w,0,base,H],['stone',.15,base,y+.5],['trim',.12,H-1.5,H-1.25],['trim',.3,H-.55,H-.1]]){
+    boxAt(m,f,-q-.1,q+.1,-N-o,N+o,y0,y1);for(const k of[-1,1])boxAt(m,f,k>0?q-o:-L-o,k>0?L+o:-q+o,-W-o,W+o,y0,y1);
+    for(let i=0;i<6;i++){const a=arc[i],c=arc[i+1],e=1+o/AD,yt=Math.min(y1,H-.12),P=([u,v],Y)=>f(-L+(u+L)*e,Y,v*(1+o/AP));two(m,P(a,y0),P(c,y0),P(c,yt),P(a,yt));if(y1<H-1)two(m,P(a,y1),P(c,y1),f(-L,y1,0))}}
+   // hipped roofs over the two ends, leaning on the attic; the apse under the same slope
+   for(const k of[-1,1]){const E=k*(L+.45),V=W+.45,h=H-.1,t=H+2.45,c=k*q;two(sh,f(E,h,-V),f(E,h,V),f(c,t,3),f(c,t,-3));for(const v of[-1,1]){two(sh,f(E,h,v*V),f(c-k*.35,h,v*V),f(c-k*.35,t,v*3));two(sh,f(E,h,v*V),f(c-k*.35,t,v*3),f(c,t,v*3));two(w,f(c-k*.3,h,v*V),f(c-k*.3,t,v*3),f(c-k*.3,h,v*3))}}
+   for(let i=0;i<6;i++){const a=arc[i],c=arc[i+1],P=([u,v])=>f(-L+(u+L)*1.28,H-.1,v*1.14);two(sh,P(a),P(c),f(-L+.9,H+.42,0))}
+   // pediments over the middle of the long sides
+   gable(sh,w,g,-N,N,-q,q,H,H+2.5,.35);
+   for(const k of[-1,1]){const E=k*N;two(w,g(E+k*.38,H-.1,-q-.3),g(E+k*.38,H-.1,q+.3),g(E+k*.38,H+2.45,0));
+    for(const t of[-1,1])two('trim',g(E+k*.4,H-.1,t*(q+.35)),g(E+k*.4,H+.35,t*(q+.35)),g(E+k*.4,H+2.75,0),g(E+k*.4,H+2.3,0));
+    // side door, window over it, tall windows; pilasters
+    winU(g,E,0,k,y+.1,1.4,2.2);boxAt('stone',g,Math.min(E,E+k*.9),Math.max(E,E+k*.9),-1.2,1.2,base,y+.12);winU(g,E,0,k,y+3.7,1.3,1.6);
+    for(const v of[-2.7,2.7]){boxAt('trim',g,Math.min(E,E+k*.05),Math.max(E,E+k*.05),v-.85,v+.85,y+1.4,y+4.6);winU(g,E+k*.03,v,k,y+1.6,1.15,2.7)}
+    for(const v of[-4.6,-1.45,1.45,4.6])boxAt('trim',g,Math.min(E,E+k*.13),Math.max(E,E+k*.13),v-.3,v+.3,y+.5,H-1.4);
+    // ends: corner pilasters, blind panel and a small window
+    for(const e of[-1,1]){const c=e*(L+q)/2,F=k*W;for(const u of[e*(L-.4),e*(q+.4)])boxAt('trim',f,u-.4,u+.4,Math.min(F,F+k*.13),Math.max(F,F+k*.13),y+.5,H-1.4);boxAt('trim',f,c-.95,c+.95,Math.min(F,F+k*.06),Math.max(F,F+k*.06),y+3.1,y+5.1);winV(f,c,F,k,y+1.1,.75,1.3);
+     const G=e*L;boxAt('trim',f,Math.min(G,G+e*.13),Math.max(G,G+e*.13),k*(W-.4)-.4,k*(W-.4)+.4,y+.5,H-1.4);winU(f,G,k*(e>0?4.6:5),e,y+1.1,.75,1.3)}}
+   // west door and the altar window
+   winU(f,L,0,1,y+.1,1.7,2.8);boxAt('stone',f,L,L+1.2,-1.7,1.7,base,y+.12);winU(f,L,0,1,y+4,1.3,1.5);for(const v of[-2,2])boxAt('trim',f,L,L+.13,v-.35,v+.35,y+.5,H-1.4);
+   winU(f,-L-AD-.02,0,-1,y+1.6,1.1,2.3);
    boxAt(w,f,-q,q,-q,q,H-.2,A);boxAt('trim',f,-q-.25,q+.25,-q-.25,q+.25,A-.35,A);
    const Rd=4.3,D0=A+.35;lathe('trim',f,0,0,[[Rd+.3,A-.05],[Rd+.3,D0],[Rd-.2,D0]],24);
    lathe(sh,f,0,0,[0,.16,.32,.48,.64,.8,.92].map(t=>[Rd*Math.cos(t*1.37),D0+Rd*.98*Math.sin(t*1.37)]),24);

@@ -176,9 +176,9 @@ def BS(x,y):
     a,b=(x-810)*.194/K,(y-1290)*.194/K;return 2259-.375*a+.927*b,2059-.927*a-.375*b
 _n,_s=BS(893,874),BS(923.8,1063);ch('bern','bcorp',(_n[0]+_s[0])/2,(_n[1]+_s[1])/2,math.degrees(math.atan2(_n[1]-_s[1],_n[0]-_s[0])),36.4/K,9.6/K,7.9,11.5)
 occ.append(LineString([BS(800,935),BS(975,932)]).buffer(9.5/2/K+3))   # its west wing and the privy passage
-# Church of the Nativity of the Virgin (1661 or 1691, brick; pulled down in the 1950s-60s): Greek cross ~20 x 20 m, arms ~10 m, from the 1778 plan;
-# look from photographs of 1912-1943 without the corner rooms and the bell tower (1818); entrance to the street (plan lower left), as in the church rebuilt on the old foundations
-ch('res','nativ',2646.3,2309.3,136,20/K,20/K,7.2,10,'white')
+# Church of the Nativity of the Virgin (1661, works finished 1781, brick; pulled down in the 1950s-60s). Place and axis from the 1778 plan, which draws a ~20 x 20 m cross;
+# walls from the excavated foundations: 19 m long plus the apse, 11.5 m wide, 13.4 m at both ends (O. N. Levko 2004, pp. 161-163, fig. 72); domes from photographs of 1912-1943; the bell tower (after 1818) left out
+ch('res','nativ',2646.3,2309.3,136,19/K,13.4/K,7.2,10,'white')
 bar('res',2629,2288,131,24/K,7.8/K,5.6,9,'white');bar('res',2618.6,2292.6,221,11.2/K,7/K,5.6,8.6,'white')   # L-shaped house beside it, outline from the plan, use unknown
 ch('nik','cross',2486,2425,-35,18,18,6,9,'wood');ch('nik','cross',2507,2443,-35,24,24,7,11,'wood')
 # Dominicans: outlines from the 1778 plan, looks assumed (the wooden church of 1649; the present one is of 1780-1808)
