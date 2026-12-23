@@ -13,6 +13,7 @@
 - План 1778 г. (Архив военно-морского флота, ф. 3/л, оп. 25, д. 1747): [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vor%C5%A1a._%D0%92%D0%BE%D1%80%D1%88%D0%B0_%281778%29.jpg), общественное достояние.
 - План 1783 г. (РГАДА, ф. 1356, оп. 1, д. 2175): [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vor%C5%A1a._%D0%92%D0%BE%D1%80%D1%88%D0%B0_%281783%29.jpg).
 - План 1798 г. (РГВИА, ф. 846, оп. 16, д. 21528): [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vor%C5%A1a._%D0%92%D0%BE%D1%80%D1%88%D0%B0_%281798%29.jpg).
+- Синагога: фотографии начала XX в. на Wikimedia Commons ([1](https://commons.wikimedia.org/wiki/File:Ar%C5%A1anskaja_synagoga._%D0%90%D1%80%D1%88%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D1%81%D1%8B%D0%BD%D0%B0%D0%B3%D0%BE%D0%B3%D0%B0_%28M._Astankovi%C4%8D,_1905%29.jpg), [2](https://commons.wikimedia.org/wiki/File:Ar%C5%A1anskaja_synagoga._%D0%90%D1%80%D1%88%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D1%81%D1%8B%D0%BD%D0%B0%D0%B3%D0%BE%D0%B3%D0%B0_%281901-18%29.jpg)), общественное достояние.
 - Высоты: Copernicus DEM, © DLR e.V. 2010–2014 и © Airbus Defence and Space GmbH 2014–2018, предоставлены в рамках COPERNICUS Европейским союзом и ESA.
 - Привязка к современной карте: © участники [OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL.
 - 3D-графика: [three.js](https://threejs.org/), MIT.

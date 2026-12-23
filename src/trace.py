@@ -200,7 +200,8 @@ for x,y,a,l,w in((1632,2318,107.8,26,9),(1562,2361,4.6,30,9.5),(1516,2340,112,12
 ch('mis','mchurch',1727,1303.7,11.3,34.5/K,22/K,7.4,14,'wood')
 ch('mis','mhouse',1667.3,1299.7,103.5,38.5/K,15/K,4.4,11,'wood');ch('mis','mhouse',1715.7,1248.5,12,32.5/K,14.4/K,4,10,'wood',sm=1)
 ch('ili','cross',3149,2411,0,28,28,7,11,'wood')
-ch('syn','syn',2482,2260,-32,26,20,7,14,'wood')
+# synagogue (plan letter M): size and shape from two photos of 1901-18, scale from the plan; the plan draws it about 3.5 m longer
+ch('syn','syn',2482,2260,-32,26,20,7.4,19.25,'wood');B[-1].update(L=15.9,W=15.1)
 # Long grey house on the open place of Zaorshitsa; the plan sets what looks like a second letter of the chancellery beside it. Use is a guess, shape as a plain house
 bar('old',2583,2266,-48.1,42.6/K,15.1/K,3.8,9.5,'wood')
 bar('mill',2637,2136,-45,8.5,8,4.5,7.5,'wood')

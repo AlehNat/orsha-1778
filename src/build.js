@@ -284,8 +284,23 @@ export function build(D,groundTex){
    const g=fr(b.x,b.z,b.a+Math.PI/2);gable(rf,w,g,-W,W,-q,q,H,H+3);lathe(w,f,0,0,[[q*.85,H],[q*.85,R+1.5]],8);onion(d,f,0,0,q*.8,R+1.5);
    if(L>8.5)for(const[u,v]of[[1,0],[-1,0],[0,1],[0,-1]]){const r=q*.33;lathe(w,f,u*(L-q),v*(W-q),[[r,H],[r,H+4.4]],8);onion(d,f,u*(L-q),v*(W-q),r*1.05,H+4.4)}
    winU(f,L,0,1,y,1.5,2.6);for(const s of[-1,1]){winV(f,0,s*W,s,y+2,1.2,2);winV(f,L*.7,s*q,s,y+2,.9,1.7);winV(f,-L*.7,s*q,s,y+2,.9,1.7)}
-  }else{ // synagogue: two-tier hipped roof, by analogy with timber synagogues of the region
-   boxAt(w,f,-L,L,-W,W,base,H);hip('shingle',f,-L,L,-W,W,H,H+3.6,.8);boxAt(w,f,-L*.5,L*.5,-W*.45,W*.45,H,H+4.2);hip('shingle',f,-L*.55,L*.55,-W*.5,W*.5,H+4.2,R+1.5,.6);for(const s of[-1,1])row(f,-L+1,L-1,s*W,s,y+3.2,1.1,2,3.6)}
+  }else{ // synagogue, from two photos of 1901-18: box, roof and windows measured by fitting a camera to each photo; scale = the width on the 1778 plan. Brick annexes of c. 1870-75 left out
+   const A=L+.45,B=W+.45,E=y+7.4,G=y+11.75,a=A-2.75,c=B-3.4,g=fr(b.x,b.z,b.a+Math.PI/2),q=soup('shingle'),two=(P,Q,X,Z)=>q.quad(P,Q,X,Z);
+   boxAt('stone',f,-L-.1,L+.1,-W-.1,W+.1,base,y+.4);boxAt(w,f,-L,L,-W,W,base,E-.2);
+   for(let h=.85;h<6.7;h+=.45)boxAt('beam',f,-L-.025,L+.025,-W-.025,W+.025,y+h,y+h+.07);   // log courses
+   boxAt('plank',f,-L-.14,L+.14,-W-.14,W+.14,y+6.75,E-.25);boxAt('beam',f,-A+.08,A-.08,-B+.08,B-.08,E-.28,E-.04);   // cornice
+   for(const k of[-1,1]){two(f(-A,E,k*B),f(-a,G,k*c),f(a,G,k*c),f(A,E,k*B));two(f(k*A,E,-B),f(k*a,G,-c),f(k*a,G,c),f(k*A,E,B));   // lower hipped tier
+    two(f(-a-.35,G,k*c),f(-a-.35,R,0),f(a+.35,R,0),f(a+.35,G,k*c));   // upper tier, steep, two slopes
+    const t=soup('plank');t.tri(f(k*a,G-.1,-c),f(k*a,G-.1,c),f(k*a,R-.05,0));
+    for(let v=-c+.45;v<c-.2;v+=.45){const h=G+(R-G)*(1-Math.abs(v)/c)-.1;boxAt('beam',f,k*a-.04,k*a+.04,v-.03,v+.03,G,h)}
+    for(const m of[-1,1]){const e=k*(a+.38),n=k*(a+.24),d=.34;for(const u of[e,n])t.quad(f(u,G-.05,m*c),f(u,R+.08,0),f(u,R-d*1.7,0),f(u,G-.05,m*(c-d)));t.quad(f(e,G-.05,m*(c-d)),f(e,R-d*1.7,0),f(n,R-d*1.7,0),f(n,G-.05,m*(c-d)))}}
+   boxAt('plank',f,-a-.4,a+.4,-.16,.16,R-.12,R+.1);
+   for(const[F,X,Y]of[[f,L,W],[g,W,L]])for(const k of[-1,1]){const at=(m,u0,u1,h0,h1,d)=>boxAt(m,F,u0,u1,Math.min(k*Y,k*(Y+d)),Math.max(k*Y,k*(Y+d)),y+h0,y+h1);
+    for(const u of[-X+.12,-1.5,1.5,X-.12])at('plank',u-.24,u+.24,.4,6.8,.15);   // pilaster strips
+    for(const o of[-3.05,3.05]){at('beam',o-1.3,o+1.3,3.8,6,.08);
+     for(const i of[-.6,.6]){const u=o+i;arch(F,'v',u,k*Y,k,y+3.97,1,1.86,'trim',.1);arch(F,'v',u,k*Y,k,y+4.04,.86,1.72,'glass',.12);
+      for(const t of[-.14,.14])at('trim',u+t-.025,u+t+.025,4.04,5.55,.15);for(let h=4.33;h<5.6;h+=.3)at('trim',u-.43,u+.43,h-.02,h+.02,.15)}}}
+   boxAt('beam',f,-L-.12,-L,-1,1,y+.1,y+2.75);boxAt('plank',f,-L-.17,-L,-.78,.78,y+.1,y+2.5);boxAt('stone',f,-L-1.1,-L,-1.2,1.2,base,y+.14)}
  }
  const onIsl=h=>!h[6]&&h[0]>90&&h[0]<240&&h[1]>-10&&h[1]<170;const houses=H=>{for(const[x,z,a,l,w,h,src,y0,y1]of H){const f=fr(x,z,a),L=l/2,W=w/2,k=src?'log':'log2',y=(y0+y1)/2,H=y1+h;inf=!!src;boxAt(k,f,-L,L,-W,W,y0-2,H);
   const r=H+Math.min(w*.52,6.5);(l*w>150&&w>9?hip:(m,f,...r)=>gable(m,k,f,...r))(src?'thatch':'shingle',f,-L,L,-W,W,H,r);
@@ -300,7 +315,7 @@ export function build(D,groundTex){
  for(const[[[x,z],[X,Z]],w]of D.apron){const f=fr(x,z,Math.atan2(Z-z,X-x)),L=Math.hypot(X-x,Z-z),y=D.damY+.35;for(let u=0;u<L;u+=1.1)boxAt('plank',f,u,Math.min(u+1.02,L),-w,w,y-.25,y);boxAt('wood',f,.3,L-.3,-w+.4,w-.4,-2.5,y-.25)} // timber apron between dam and mills, drawn on the plan
  {const[[x,z],[X,Z]]=D.dam,f=fr(x,z,Math.atan2(Z-z,X-x)),L=Math.hypot(X-x,Z-z);const y=D.damY+1;boxAt('earth',f,-6,L+6,-5.5,5.5,-3,y-.1);boxAt('plank',f,-6,L+6,-3.6,3.6,y-.1,y+.2);for(const s of[-1,1]){boxAt('plank',f,-5,L+5,s*3.5-.1,s*3.5+.1,y+1,y+1.2);for(let u=-5;u<L+5;u+=5)boxAt('plank',f,u-.12,u+.12,s*3.5-.12,s*3.5+.12,y,y+1.2)}}
  {const[x,z]=D.ferry,f=fr(x,z,-1.15);boxAt('plank',f,-7,7,-3,3,-.3,.6);boxAt('plank',f,-7,7,-3.1,-2.9,.6,1.4);boxAt('plank',f,-7,7,2.9,3.1,.6,1.4)}
- const M={stone:['#ddd3bd',.95],white:['#efeadd',.95],trim:['#f3ecdb',.9],wood:['#8d7354',1],log:['#8a6f50',1],log2:['#6f5338',1],tile:['#a5573d',.9],shingle:['#7c7263',1],thatch:['#a08c5d',1],green:['#5f8069',.7],copper:['#6d9483',.65],slate:['#5b7590',.7],glass:['#2c2f33',.4],iron:['#35312c',.6],brick:['#9a5743',1],fence:['#80705a',1],boulder:['#958d80',1],earth:['#8e7c5d',1],plank:['#a38a64',1],soil:['#5b4632',1],leaf:['#5f7d3c',1],leaf2:['#7f9a4a',1],bloom:['#b48ab0',1],cobble:['#a79f90',1],brass:['#7a6234',.45]};
+ const M={stone:['#ddd3bd',.95],white:['#efeadd',.95],trim:['#f3ecdb',.9],wood:['#8d7354',1],log:['#8a6f50',1],log2:['#6f5338',1],tile:['#a5573d',.9],shingle:['#7c7263',1],thatch:['#a08c5d',1],green:['#5f8069',.7],copper:['#6d9483',.65],slate:['#5b7590',.7],glass:['#2c2f33',.4],iron:['#35312c',.6],brick:['#9a5743',1],fence:['#80705a',1],boulder:['#958d80',1],earth:['#8e7c5d',1],plank:['#a38a64',1],beam:['#5a4631',1],soil:['#5b4632',1],leaf:['#5f7d3c',1],leaf2:['#7f9a4a',1],bloom:['#b48ab0',1],cobble:['#a79f90',1],brass:['#7a6234',.45]};
  for(const k of['glass','brick','wood','iron'])M[k+'_i']=M[k];
  const nm={glass_i:'glass_inferred',brick_i:'brick_inferred',wood_i:'wood_inferred',iron_i:'iron_inferred',log:'houses_inferred',log2:'houses_on_plan',thatch:'roofs_inferred',shingle:'roofs_shingle'};
  const mk=(k,g)=>{const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:M[k][0],roughness:M[k][1],metalness:0,side:THREE.DoubleSide,name:k}));m.castShadow=m.receiveShadow=true;return m};
