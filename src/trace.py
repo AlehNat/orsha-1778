@@ -165,9 +165,10 @@ ch('trin','trin',2338.8,1717.5,26,42/K,20/K,16,23)
 ch('trin','bar',*TR(549,435),26,59/K,15/K,9.2,17);ch('trin','bar',*TR(676,332),116,28/K,11.3/K,9.2,15);ch('trin','bar',*TR(750,428),26,20.5/K,4.5/K,6.5,8)
 ch('trin','well',*TR(397,518),26,5/K,5/K,3,5.5)
 gw=LineString(nw((565,910),(495,1105)))
+tgs=[]
 for sx in (462,825):
     q=LineString([TR(sx,300),TR(sx,1300)]).intersection(gw)
-    if not q.is_empty:ch('trin','gate',q.x,q.y,20,2,9,4,6);print('gate',sx)
+    if not q.is_empty:ch('trin','tgate',q.x,q.y,math.degrees(math.atan2(*reversed(np.subtract(gw.coords[1],gw.coords[0]))))-90,2,9,4.9,6);print('gate',sx);tgs.append(gw.project(q)*K)
 bar('trin',2256,1836,0,150,16,4.5,8);bar('trin',2184,1818,95,28,17,4.5,8);bar('trin',2322,1843,90,32,21,6,10)
 # Government offices: outline measured on the 1778 plan (37.2 x 15.4 m, ratio 2.42); heights and front from the model project in Rusiecki p. 82 (ratio 2.36), scaled by the 37.2 m front
 ch('chanc','chanc',2522.7,1685.3,25.2,37.2/K,15.4/K,10.3,12.7)
@@ -457,7 +458,12 @@ _fc=affinity.translate(affinity.rotate(box(-16.2/K,-3.6/K,24/K,3.6/K),-38.5,orig
 nofc=lambda w:[s for s in w if not LineString([(s[0]/K+CX,s[1]/K+CY),(s[2]/K+CX,s[3]/K+CY)]).intersects(_fc)]
 nobz=lambda w:[s for s in w if not LineString([(s[0]/K+CX,s[1]/K+CY),(s[2]/K+CX,s[3]/K+CY)]).intersects(bzh.union(bzc))]
 trw=nw((180,805),(565,910),(495,1105))
-walls=dict(stone=wall(jwall)+nobz(wall(cl(mon['basy']))+wall(cl(mon['basg'])))+wall(trw),fence=nofc(sum([wall(cl(mon[k])) for k in('bern','fran','nun','mis','ili','dom')],[]))+wall(nyard[:2])+wall(nyard[2:]),ruin=wall([(2893,1994),(2893,2072),(2777,2128),(2692,2125)])+wall([(2808,2145),(2896,2142),(2896,2255)]))
+# Trinitarian wall, [x,z,X,Z,ground,ground,street front?]: thick line of the 1778 plan, open at the two gates (each gate carries 4.9 m of wall to either side), closed on the stone service building as on the survey of 1833
+_ga=lambda d:tuple(gw.interpolate(d/K).coords[0])
+tw33=[s_+[0] for s_ in seg(trw[:2],3.6)];_e=[0]+sum([[g_-4.9,g_+4.9] for g_ in sorted(tgs)],[])+[gw.length*K]
+for a_,b_ in zip(_e[::2],_e[1::2]):print('trin wall',round(a_,1),round(b_,1));tw33+=[s_+[1] for s_ in seg([_ga(a_),_ga(b_)],3.6)] if b_-a_>.6 else []
+tw33+=[s_+[0] for s_ in seg([trw[2],(2333,1841)],3.6)]
+walls=dict(stone=wall(jwall)+nobz(wall(cl(mon['basy']))+wall(cl(mon['basg']))),fence=wall([trw[0],(2095,1727),(2090,1743)])+wall([(2087,1815),(2172,1833)])+nofc(sum([wall(cl(mon[k])) for k in('bern','fran','nun','mis','ili','dom')],[]))+wall(nyard[:2])+wall(nyard[2:]),ruin=wall([(2893,1994),(2893,2072),(2777,2128),(2692,2125)])+wall([(2808,2145),(2896,2142),(2896,2255)]))
 # Castle wall round the whole hill, as in O. N. Levko's reconstruction (2004, fig. 34: old hillfort and the enclosed suburb, five towers, ditch inside), 4-5 m within the rim; clockwise from the gate.
 # Order of the towers from the inventory: 2 to the left of the entrance, 3, 4 "up the Dnieper" with the passage to the water, 5
 cv=[(2697,2125),(2681,2092),(2705,2057),(2763,2031),(2829,1990),(2895,1987),(2908,2012),(2908,2086),(2908,2228),(2895,2277),(2862,2283),(2794,2249),(2741,2196),(2702,2145)];cT=[0,2,5,7,9];nV=len(cv);tw=[cv[i] for i in cT]
@@ -616,7 +622,7 @@ for k_ in('stone','fence'):
         if LineString([(w_[0]/K+CX,w_[1]/K+CY),(w_[2]/K+CX,w_[3]/K+CY)]).intersects(unary_union([_oz,_nr.buffer(-1.5)])):w_.append(1);n_+=1;print('  fence at',[round(w_[0]/K+CX),round(w_[1]/K+CY)])
     print('OKOP',k_,'segments',n_)
 assert not set(okop['trees'])&set(post['trees'])
-D=dict(okop=okop,post=post,tolls=tolls,mag=mag,shops=[[*M([(x,y)])[0],round(a,3),*[round(float(f_(gm(*c) for c in list(q.exterior.coords)[:4])),2) for f_ in(min,max)]] for (x,y,a),q in zip(shops,_sp)],alley=[s_ for o_ in(-6.3,6.3) for s_ in seg([ap(0,o_),ap((Y1-3-ap(0,o_)[1])/_au[1]*K,o_)],5)]+[s_ for o_ in(-5.5,5.5) for s_ in seg([q for q in [dp(t,o_) for t in np.arange(0,_dn-2,5)] if q[1]>Y0+4],5)],apron=[[M([(2628,2110),(2628,2138)]),5],[M([(2632,2134),(2597,2157)]),5]],pond=base64.b64encode((PG*100).astype('<i2').tobytes()).decode(),damY=4.0,bridgeY=[round(z(2752-18*.584,1980-18*.812),2),round(z(2770+18*.584,2005+18*.812),2)],K=K,ext=[*M([(X0,Y0)])[0],*M([(X1,Y1)])[0]],nx=len(xs),nz=len(ys),hgt=base64.b64encode((G*100).astype('<i2').tobytes()).decode(),B=B,names=names,houses=hs,trees=[[round((x-CX)*K,1),round((y-CY)*K,1),round(s,1),round(z(x,y),1)] for x,y,s in trees],walls=walls,castle=cas,
+D=dict(okop=okop,post=post,tolls=tolls,mag=mag,shops=[[*M([(x,y)])[0],round(a,3),*[round(float(f_(gm(*c) for c in list(q.exterior.coords)[:4])),2) for f_ in(min,max)]] for (x,y,a),q in zip(shops,_sp)],alley=[s_ for o_ in(-6.3,6.3) for s_ in seg([ap(0,o_),ap((Y1-3-ap(0,o_)[1])/_au[1]*K,o_)],5)]+[s_ for o_ in(-5.5,5.5) for s_ in seg([q for q in [dp(t,o_) for t in np.arange(0,_dn-2,5)] if q[1]>Y0+4],5)],apron=[[M([(2628,2110),(2628,2138)]),5],[M([(2632,2134),(2597,2157)]),5]],pond=base64.b64encode((PG*100).astype('<i2').tobytes()).decode(),damY=4.0,bridgeY=[round(z(2752-18*.584,1980-18*.812),2),round(z(2770+18*.584,2005+18*.812),2)],K=K,ext=[*M([(X0,Y0)])[0],*M([(X1,Y1)])[0]],nx=len(xs),nz=len(ys),hgt=base64.b64encode((G*100).astype('<i2').tobytes()).decode(),B=B,names=names,houses=hs,trees=[[round((x-CX)*K,1),round((y-CY)*K,1),round(s,1),round(z(x,y),1)] for x,y,s in trees],walls=walls,trw=tw33,castle=cas,
  up83=up83,jes=dict(beds=[[*M([(b[0],b[1])])[0],round(b[2],3),b[3],round(float(z(b[0],b[1])),2)] for b in jbeds],court=jstones,labels=[[t_,*M([p_])[0],h_] for t_,p_,h_ in[('Башня с часами',(2657,1822),24),('Школа и бурса',(2684,1892),12),('Трапезная',J(286,500),11),('Крытый переход',J(338.7,388),9),('Пивоварня, пекарня, солодовня',(2558,1873),14),('Кузница',(2589,1818),9),('Конюшня',(2636,1798),10),('Аптека',(2715,1775),12),('Сад',(2752,1830),8),('Лекарственные травы',(2722,1795),4),('Ворота',(2695,1942),11)]]),
  dam=M([(2650,1968),(2592,2148)]),ferry=M([(2690,1379)])[0],bridge=M([(2752,1980),(2770,2005)]),north=[-188,-235],labels=[['Замок (валы и руины)',*M([(2830,2090)])[0]],['Днепр',*M([(3010,2060)])[0]],['Оршица',*M([(2100,2310)])[0]],['Перевоз через Днепр',*M([(2690,1379)])[0]],['Заднепровье',*M([(3330,2330)])[0]],['Новая площадь (проект)',*M([(2505,1735)])[0]],['Старый торг Заоршичья',*M([(2532,2303)])[0]],['Овраг',*M([(2985,3150)])[0]],['Лавки (условно)',*M([(2503,2320)])[0]],['Постройка у дороги в Могилёв',*M([(3116,3198)])[0]],['Дорога вверх по Оршице',*M([(1430,2771)])[0]],['Дорога из Межева',*M([(1330,1488)])[0]],['Дорога в Дубровно',*M([(3105,1010)])[0]],['Дорога в Дубровно',*M([(3502,1050)])[0]],['Дорога в Романово',*M([(3830,1800)])[0]],['Дорога в Смоляны',*M([(1935,3010)])[0]],['Дорога в Могилёв и Толочин',*M([(3215,3190)])[0]]])
 json.dump(D,open('src/data.json','w'),ensure_ascii=False,separators=(',',':'))

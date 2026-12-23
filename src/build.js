@@ -87,13 +87,27 @@ export function build(D,groundTex,rubble){
   gable(rf,w,f,L-5,L+.1,-4.2,4.2,y+17.9,y+19.9,.3);
    for(const s of[-1,1])soup(w).tri(f(L,H,s*4.2),f(L,y+13.4,s*4.2),f(L,H,s*7.6)),soup(w).tri(f(L-.6,H,s*7.6),f(L-.6,y+13.4,s*4.2),f(L-.6,H,s*4.2));
   }else if(b.style==='trin'){ // c.1748 view (onion domes, baroque gable, big portal) with the cornice at 16 m of the 1833 facade sheet
-   const T=2.6,G=R+1.6,gk=(W-2*T)/3.6;boxAt(w,f,-L,L-1,-W+.6,W-.6,base,H);gable(rf,w,f,-L,L-1.2,-W+.6,W-.6,H,R);boxAt(w,f,L-2*T,L-.3,-W,W,base,H);
-   for(const yy of[y+1.2,H-.8]){boxAt('trim',f,-L-.25,L+.3,-W-.1,W+.1,yy,yy+.7)}
+   const T=2.85,G=R+1.6,gk=(W-2*T)/3.6;boxAt(w,f,-L,L-1,-W+.6,W-.6,base,H);gable(rf,w,f,-L,L-1.2,-W+.6,W-.6,H,R);boxAt(w,f,L-2*T,L-.3,-W,W,base,H);
+   // giant order as on the photographs of 1936-49 and the corner drawn in 1833: pedestals, paired pilasters, entablature breaking forward over them
+   const slab=(u0,u1,v0,v1)=>{for(const[p,a,b]of[[.28,y-.1,y+1.5],[.42,y+1.5,y+1.75],[.12,H-2.5,H-1.9],[.05,H-1.9,H-.95],[.4,H-.95,H-.5],[.65,H-.5,H]])boxAt('trim',f,u0-p,u1+p,v0-p,v1+p,Math.max(a,base),b)};
+   slab(-L,L-1.1,-W+.6,W-.6);slab(L-1.6,L-.3,-W+2,W-2);
+   const pil=(u0,u1,v0,v1)=>{for(const[p,a,b]of[[.42,base,y+1.5],[.56,y+1.5,y+1.75],[.38,y+1.75,y+2.15],[.24,y+2.15,H-3.4],[.38,H-3.4,H-3.1],[.27,H-3.1,H-2.85],[.45,H-2.85,H-2.5],[.32,H-2.5,H-.95],[.62,H-.95,H-.5],[.88,H-.5,H+.02]])boxAt('trim',f,u0-p,u1+p,v0-p,v1+p,a,b)};
+   for(const s of[-1,1]){const V=s*(W-.6);for(const u of[10.6,22.6,28.6,34.4,41.3])pil(L-u-.6,L-u+.6,Math.min(V,V-s*.4),Math.max(V,V-s*.4))}
    {const q=soup(w),o=[[-3.6,H],[-3.4,H+2],[-2.2,H+3],[-1.7,H+5],[0,G],[1.7,H+5],[2.2,H+3],[3.4,H+2],[3.6,H]].map(p=>[p[0]*gk,p[1]]);for(const u of[L-.3,L-1])for(let i=1;i<o.length-1;i++)q.tri(f(u,o[0][1],o[0][0]),f(u,o[i][1],o[i][0]),f(u,o[i+1][1],o[i+1][0]));for(let i=0;i+1<o.length;i++)q.quad(f(L-.3,o[i][1],o[i][0]),f(L-.3,o[i+1][1],o[i+1][0]),f(L-1,o[i+1][1],o[i+1][0]),f(L-1,o[i][1],o[i][0]))}cross(f,L-.65,0,G,2.6);
-   for(const s of[-1,1]){const v=s*(W-T),h2=y+23;boxAt(w,f,L-2*T,L,v-T,v+T,base,H);boxAt(w,f,L-2*T+.2,L-.2,v-T+.2,v+T-.2,H,h2);boxAt('trim',f,L-2*T-.3,L+.3,v-T-.3,v+T+.3,H-.8,H);boxAt('trim',f,L-2*T-.2,L+.2,v-T-.2,v+T+.2,h2-.5,h2+.2);
-    for(const t of[-T+.35,T-.35]){boxAt('trim',f,L,L+.2,v+t-.35,v+t+.35,y,H)}
-    winU(f,L,v,1,y+4,1.1,2.4);winU(f,L,v,1,y+10,1.1,2.4);winU(f,L-.2,v,1,H+2,1.3,3);winV(f,L-T,v+s*(T-.2),s,H+2,1.3,3);onion('copper',f,L-T,v,T*.95,h2+.2)}
-   winU(f,L-.3,0,1,y,3,6);winU(f,L-.3,0,1,y+9,1.7,3.6);for(const s of[-1,1])row(f,-L+1.5,L-2*T-1,s*(W-.6),s,y+7.5,1.5,5,5);
+   for(const s of[-1,1]){const v=s*(W-T),h2=y+23;boxAt(w,f,L-2*T,L,v-T,v+T,base,H);boxAt(w,f,L-2*T+.2,L-.2,v-T+.2,v+T-.2,H,h2);slab(L-2*T,L,v-T,v+T);for(const t of[-T+.75,T-.75])pil(L-.4,L,v+t-.6,v+t+.6);for(const u of[.75,2*T-.75])pil(L-u-.6,L-u+.6,s>0?W-.4:-W,s>0?W:-W+.4);boxAt('trim',f,L-2*T-.2,L+.2,v-T-.2,v+T+.2,h2-.5,h2+.2);
+    for(const h of[3.6,8.6])arch(f,'u',L,v,1,y+h,1.3,2.8);arch(f,'u',L-.2,v,1,H+2,1.3,3);arch(f,'v',L-T,v+s*(T-.2),s,H+2,1.3,3);onion('copper',f,L-T,v,T*.95,h2+.2)}
+   arch(f,'u',L-.3,0,1,y,3.4,6.2,'trim',.5);arch(f,'u',L-.3,0,1,y,2.7,5.7,'glass',.56);arch(f,'u',L-.3,0,1,y+8.2,1.9,3.9);
+   for(const s of[-1,1])for(const[u,w]of[[8.2,1.5],[14.9,1.7],[18.3,1.7],[25.6,1.5],[31.5,1.5],[37.9,1.5]])arch(f,'v',L-u,s*(W-.6),s,y+6.6,w,5);
+  }else if(b.style==='tgate'){ // main gate with two wickets, after the postcard of c.1910 and the plan of 1833; u+ = street
+   const w='stone',g=fr(b.x,b.z,b.a+Math.PI/2),q=soup(w),o=1.45,sp=y+2.7,top=y+4.9,n=10;
+   for(const s of[-1,1]){const B=(m,u,a,z,h0,h1)=>boxAt(m,f,-u,u,Math.min(s*a,s*z),Math.max(s*a,s*z),h0,h1);
+    B(w,.55,o,2.75,base-1,top);B('trim',.68,1.75,2.6,base-1,top-.35);B(w,.3,2.75,4.9,base-1,y+3.2);B('trim',.42,4.5,4.9,base-1,y+3.2);
+    gable('tile',w,g,s>0?-4.9:2.75,s>0?-2.75:4.9,-.3,.3,y+3.2,y+3.75,.25);
+    for(const k of[-1,1])arch(f,'u',k*.3,s*3.6,k,y,1.05,2.3,'plank',.05);
+    boxAt('plank',f,-1.9,-.5,Math.min(s*1.32,s*1.44),Math.max(s*1.32,s*1.44),y+.1,y+2.9)}   // open leaves
+   for(let i=0;i<n;i++){const p=t=>[o*Math.cos(t),sp+o*Math.sin(t)],[a,c]=p(i/n*Math.PI),[e,d]=p((i+1)/n*Math.PI);
+    for(const u of[-.55,.55]){q.quad(f(u,c,a),f(u,top,a),f(u,top,e),f(u,d,e));q.quad(f(u,d,e),f(u,top,e),f(u,top,a),f(u,c,a))}q.quad(f(-.55,c,a),f(.55,c,a),f(.55,d,e),f(-.55,d,e))}
+   boxAt('trim',f,-.72,.72,-2.85,2.85,top-.35,top);gable('tile',w,g,-2.85,2.85,-.72,.72,top,top+1.1,.25);
   }else if(b.style==='gate'){for(const s of[-1,1])boxAt('stone',f,-.9,.9,s*2.7-.9,s*2.7+.9,base,y+4.2);boxAt('stone',f,-.7,.7,-3.6,3.6,y+3.6,y+4.6);gable('tile','stone',fr(b.x,b.z,b.a+Math.PI/2),-3.6,3.6,-.9,.9,y+4.6,y+6,.2);winU(f,.5,0,1,y,3.6,3.6);winU(f,-.5,0,-1,y,3.6,3.6)
   }else if(b.style==='well'){lathe('stone',f,0,0,[[1.3,base],[1.3,y+1],[0,y+1]],8);for(let i=0;i<4;i++){const a=i*Math.PI/2+.78,u=2.2*Math.cos(a),v=2.2*Math.sin(a);boxAt('stone',f,u-.35,u+.35,v-.35,v+.35,base,H)}lathe('shingle',f,0,0,[[3.2,H],[0,R]],8);
   }else if(b.style==='chanc'){ // model project carried out in Orsha in 1778 (Rusiecki, p. 82); v+ = front to the square; U() turns px of the facade drawing into metres
@@ -318,6 +332,13 @@ export function build(D,groundTex,rubble){
   const r=H+Math.min(w*.52,6.5);(l*w>150&&w>9?hip:(m,f,...r)=>gable(m,k,f,...r))(src?'thatch':'shingle',f,-L,L,-W,W,H,r);
   if(l>7)for(const s of[-1,1])row(f,-L+.8,L-.8,s*W,s,y1+1,.75,.9,3.6);winU(f,L,0,1,y1+1,.75,.9);boxAt('brick',f,L*.2-.45,L*.2+.45,-.45,.45,r-1.2,r+.9);inf=false}};houses(D.houses.filter(h=>!onIsl(h)&&!h[9]));
  const wall=(m,W,t,h,down=1)=>{for(const[x,z,X,Z,a,b]of W){const f=fr(x,z,Math.atan2(Z-z,X-x)),L=Math.hypot(X-x,Z-z);boxAt(m,f,-t/2,L+t/2,-t/2,t/2,a-down,b+h)}};
+ { // Trinitarian wall: sloping, tiled, with piers; framed panels on the street front as on the postcard of c.1910
+  const sb=(m,f,u0,u1,v0,v1,g,h0,h1)=>{const s=soup(m),a=f(u0,g(u0)+h0,v0),b=f(u1,g(u1)+h0,v0),c=f(u1,g(u1)+h0,v1),d=f(u0,g(u0)+h0,v1),A=f(u0,g(u0)+h1,v0),B=f(u1,g(u1)+h1,v0),C=f(u1,g(u1)+h1,v1),E=f(u0,g(u0)+h1,v1);s.quad(a,A,B,b);s.quad(b,B,C,c);s.quad(c,C,E,d);s.quad(d,E,A,a);s.quad(A,E,C,B)};
+  for(const[x,z,X,Z,a,b,st]of D.trw){const f=fr(x,z,Math.atan2(Z-z,X-x)),L=Math.hypot(X-x,Z-z),g=u=>a+(b-a)*u/L,t=soup('tile');
+   sb('stone',f,0,L,-.3,.3,g,-1.2,3.2);sb('trim',f,0,L,-.36,.36,g,3,3.2);sb('trim',f,-.32,.32,-.42,.42,g,-1.2,3.2);
+   for(const s of[-1,1])s>0?t.quad(f(0,g(0)+3.15,.55),f(L,g(L)+3.15,.55),f(L,g(L)+3.75,0),f(0,g(0)+3.75,0)):t.quad(f(0,g(0)+3.75,0),f(L,g(L)+3.75,0),f(L,g(L)+3.15,-.55),f(0,g(0)+3.15,-.55));
+   if(st&&L>2.4)for(const s of[-1,1]){const p=(m,u0,u1,h0,h1,d)=>sb(m,f,u0,u1,Math.min(s*.3,s*(.3+d)),Math.max(s*.3,s*(.3+d)),g,h0,h1),i=.75,j=L-.75;   // frame with cut corners
+    p('trim',i,j,.6,.72,.09);p('trim',i,j,2.58,2.7,.09);p('trim',i,i+.12,.6,2.7,.09);p('trim',j-.12,j,.6,2.7,.09);for(const u of[i,j-.32])for(const h of[.6,2.38])p('trim',u,u+.32,h,h+.32,.09)}}}
  wall('stone',D.walls.stone,.8,2.6);wall('fence',D.walls.fence.filter(r=>!r[6]),.2,1.8);
  D.walls.ruin.forEach((r,i)=>wall('boulder',[r],1.8,.5+2.2*Math.abs(Math.sin(i*2.3))));
  // Jesuit yard: herb beds, cobbled court
